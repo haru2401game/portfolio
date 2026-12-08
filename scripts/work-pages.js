@@ -37,7 +37,7 @@ const MAIN_WORKS = [
     {
         id: "shishito",
         title: "ししとう",
-        image: "images/index/otherworks/Shishito.webp", // プレイ映像のタイトル画面から切り出した 1280×720
+        image: "images/index/otherworks/Shishito.webp", // タイトル画面 1280×720（2026/12 に新しいタイトル画面へ更新）
         size: [1280, 720],
         alt: "ししとうのタイトル画面",
         genre: "2D格闘ゲーム",
