@@ -45,22 +45,9 @@
         location.replace(url);
     };
 
-    const readSettings = () => {
-        try {
-            return JSON.parse(localStorage.getItem("pa-settings")) || {};
-        } catch {
-            return {};
-        }
-    };
-    const saveDesign = (design) => {
-        try {
-            const settings = readSettings();
-            settings.design = design;
-            localStorage.setItem("pa-settings", JSON.stringify(settings));
-        } catch {
-            /* 覚えられなくても、切り替えはできる */
-        }
-    };
+    // 読み書きは js/settings-store.js（覚えられなくても、切り替えはできる）
+    const readSettings = paSettings.read;
+    const saveDesign = (design) => paSettings.update({ design });
 
     /* ---------- 1. 前に選んだデザインがあれば、ページを描く前にそちらへ ---------- */
 

@@ -110,7 +110,7 @@ for (const page of ["index.html", "next/index.html"]) {
 
 // 5. 中身を変えたときは、検索エンジン向けの更新日（構造化データの dateModified）を今の日時にする
 //    ・index.html・next/index.html・data/works.js・data/timeline.js・data/profile.json を、最後のコミット（git の HEAD）と比べる
-//    ・バージョン番号・note の記事数・dateModified 自体の違いは、中身の変更として数えない
+//    ・バージョン番号・読み込むファイル（script・stylesheet）の行・note の記事数・dateModified 自体の違いは、中身の変更として数えない
 //    ・sitemap.xml のトップの lastmod は、scripts/work-pages.js がこの日付から作る
 //    ※ 自動テスト（--check）では書きかえない。git が使えないときも何もしない
 if (!check) {
@@ -119,6 +119,7 @@ if (!check) {
     const normalize = (text) => text
         .replace(/\r\n/g, "\n")
         .replace(/\?v=[0-9a-f]+/g, "")
+        .replace(/^[ \t]*<(?:script src|link rel="stylesheet")[^\n]*\n/gm, "")
         .replace(/"dateModified": "[^"]*"/g, "")
         .replace(/(data-summary-stat="blogCount">|data-count="blog">)\d+/g, "$1");
     const changed = CONTENT.filter((file) => {

@@ -172,9 +172,9 @@ function bindDrawer(drawer, toggle) {
    ・アニメーションと言語は、settings-boot.js がページを描く前に <html> へ反映している
 ======================================== */
 
-const SETTINGS_KEY = "pa-settings";
-const MOTION_LEVELS = ["default", "lite", "none"];
-const DEFAULT_VOLUME = 70;
+const SETTINGS_KEY = paSettings.KEY;
+const MOTION_LEVELS = paSettings.MOTIONS;
+const DEFAULT_VOLUME = paSettings.DEFAULT_VOLUME;
 
 const defaultSettings = () => ({
     motion: prefersReducedMotion ? "none" : "default",
@@ -184,22 +184,12 @@ const defaultSettings = () => ({
     lang: "ja",
 });
 
-const settings = (() => {
-    const saved = localData.get(SETTINGS_KEY, {}) || {};
-    const volume = Number(saved.volume);
-    return {
-        // 保存が無いときは settings-boot.js が決めたクラス（以前の MOTION OFF・端末の設定）に合わせる
-        motion: MOTION_LEVELS.includes(saved.motion) ? saved.motion : motionOff() ? "none" : "default",
-        volume: Number.isFinite(volume) ? Math.min(100, Math.max(0, Math.round(volume))) : DEFAULT_VOLUME,
-        muted: saved.muted === true,
-        // 効果音は、急に音が鳴らないように最初は OFF
-        sfx: saved.sfx === "on" ? "on" : "off",
-        lang: saved.lang === "en" ? "en" : "ja",
-    };
-})();
+// 読み書きは js/settings-store.js（全ページ共通）。motion の保存が無いときは
+// settings-boot.js が決めたクラス（以前の MOTION OFF・端末の設定）に合わせる
+const settings = paSettings.normalize(paSettings.read(), motionOff() ? "none" : "default");
 
-// 保存するときは、ほかのファイルが同じ pa-settings に入れた項目（デザインの切り替え・BGM など）を消さないように混ぜる
-const saveSettings = () => localData.set(SETTINGS_KEY, { ...(localData.get(SETTINGS_KEY, {}) || {}), ...settings });
+// ほかのファイルが同じ pa-settings に入れた項目（デザインの切り替え・BGM など）は消さずに保存する
+const saveSettings = () => paSettings.update(settings);
 
 // 動画の音量（作品の動画は、作ったときと設定を変えたときにこれを通す）
 function applyVolume(video) {
@@ -894,6 +884,31 @@ function startTypewriter(message) {
             entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
         }, { rootMargin: "120px 0px" });
         document.querySelectorAll("section, footer").forEach((section) => idleObserver.observe(section));
+
+        // 縦に長いセクション（作品一覧・スキル・経歴など）は、セクションが見えていても中の大半は画面の外にある
+        // そこで、ずっと動いているカードや飾りは1つずつ見て、画面の外にあるものだけ止める
+        // ・見るのは「その場で揺れるもの」と「動かない入れもの」だけ。画面を横切るキャラ（drifter・peeker）は
+        //   画面の外で止まると戻ってこなくなるので見ない（入れもの側の .featured-info などで止まる）
+        // ・横方向は気にしない（rootMargin の左右を大きくとる）
+        const partObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
+        }, { rootMargin: "150px 100%" });
+        const IDLE_PARTS = [
+            ".ambient > i",
+            ".status-screen",
+            ".can-do-card",
+            ".can-do-category-title",
+            ".achievement-card",
+            ".work-card",
+            ".timeline-item",
+            ".sns-card",
+            ".play-card",
+            ".main-tabs",
+            ".featured-info",
+            ".next-stage",
+            ".ending-kicker",
+        ].join(", ");
+        document.querySelectorAll(IDLE_PARTS).forEach((part) => partObserver.observe(part));
     }
 })();
 

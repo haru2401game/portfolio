@@ -5,26 +5,14 @@
    - だんだん速くなる。ハイスコアはこのブラウザに保存
 ======================================== */
 /* 言語：トップページの設定（⚙ OPTIONS）で English を選んでいたら英語で表示 */
-const EN = (() => {
-    try {
-        return JSON.parse(localStorage.getItem("pa-settings"))?.lang === "en";
-    } catch {
-        return false;
-    }
-})();
+const EN = paSettings.read().lang === "en"; // js/settings-store.js
 const L = (ja, en) => (EN ? en : ja);
 
 /* 効果音：トップページの設定で「効果音 ON」のときだけ鳴らす（音量も同じ設定） */
 const beep = (() => {
-    let saved = {};
-    try {
-        saved = JSON.parse(localStorage.getItem("pa-settings")) || {};
-    } catch {
-        saved = {};
-    }
-    const volume = Number.isFinite(Number(saved.volume)) ? Number(saved.volume) : 70;
+    const { sfx, muted, volume } = paSettings.normalize();
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (saved.sfx !== "on" || saved.muted || volume <= 0 || !Ctx) return () => {};
+    if (sfx !== "on" || muted || volume <= 0 || !Ctx) return () => {};
     let audio = null;
     return (notes, slide = 0) => {
         audio = audio || new Ctx();

@@ -216,6 +216,7 @@ const playLabel = (url) => {
 const assets = {
     css: `css/work-page.css?v=${hashOf("css/work-page.css")}`,
     cssNew: `css/work-next.css?v=${hashOf("css/work-next.css")}`,
+    store: `js/settings-store.js?v=${hashOf("js/settings-store.js")}`,
     look: `js/look.js?v=${hashOf("js/look.js")}`,
     page: `js/work-page.js?v=${hashOf("js/work-page.js")}`,
     analytics: `js/analytics.js?v=${hashOf("js/analytics.js")}`,
@@ -394,6 +395,7 @@ const pageOf = (work, index) => {
 
 <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+<script src="../../${assets.store}"></script>
 <script src="../../${assets.look}"></script>
 <link rel="stylesheet" href="../../${assets.css}">
 <link rel="stylesheet" href="../../${assets.cssNew}">

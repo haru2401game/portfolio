@@ -13,22 +13,9 @@
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass || typeof settings === "undefined") return;
 
-    const KEY = "pa-settings";
-    const read = () => {
-        try {
-            return JSON.parse(localStorage.getItem(KEY)) || {};
-        } catch {
-            return {};
-        }
-    };
-    const save = (on) => {
-        try {
-            localStorage.setItem(KEY, JSON.stringify({ ...read(), bgm: on ? "on" : "off" }));
-        } catch {
-            /* 覚えられなくても、このページのあいだは流れる */
-        }
-    };
-    let wanted = read().bgm === "on";
+    // 読み書きは js/settings-store.js（覚えられなくても、このページのあいだは流れる）
+    const save = (on) => paSettings.update({ bgm: on ? "on" : "off" });
+    let wanted = paSettings.read().bgm === "on";
 
     /* ---------- 曲（オリジナル。1小節 = 8分音符 8つ。0 は休み） ---------- */
 

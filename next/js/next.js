@@ -95,41 +95,11 @@
 
     /* ---------- 設定（今のサイトと同じ pa-settings） ---------- */
 
-    const SETTINGS_KEY = "pa-settings";
-    const DEFAULT_VOLUME = 70;
-    const readSettings = () => {
-        let saved = {};
-        try {
-            saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
-        } catch {
-            saved = {};
-        }
-        const volume = Number(saved.volume);
-        return {
-            // boot.js が決めたクラスに合わせる（保存が無いときは、端末の「動きを減らす」設定から決まっている）
-            motion: ["default", "lite", "none"].includes(saved.motion) ? saved.motion : root.classList.contains("motion-off") ? "none" : "default",
-            volume: Number.isFinite(volume) ? Math.min(100, Math.max(0, Math.round(volume))) : DEFAULT_VOLUME,
-            muted: saved.muted === true,
-            // 効果音はクラシックだけの設定。保存されている値はそのまま残す
-            sfx: saved.sfx === "on" ? "on" : "off",
-            lang: saved.lang === "en" ? "en" : "ja",
-        };
-    };
-    const settings = readSettings();
-    const saveSettings = () => {
-        try {
-            // ほかの項目（デザインの切り替え・BGM など）を消さないように混ぜて保存する
-            let saved = {};
-            try {
-                saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
-            } catch {
-                saved = {};
-            }
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...saved, ...settings }));
-        } catch {
-            /* 保存できなくても、このページの間は効く */
-        }
-    };
+    // 読み書きは js/settings-store.js（全ページ共通）。motion の保存が無いときは boot.js が決めたクラスに合わせる
+    // （効果音 sfx はクラシックだけの設定。保存されている値はそのまま残す）
+    const settings = paSettings.normalize(paSettings.read(), root.classList.contains("motion-off") ? "none" : "default");
+    // ほかの項目（デザインの切り替え・BGM など）は消さずに保存する
+    const saveSettings = () => paSettings.update(settings);
     const calm = () => root.classList.contains("motion-off");
     const applyMotion = () => {
         root.classList.toggle("motion-off", settings.motion === "none");

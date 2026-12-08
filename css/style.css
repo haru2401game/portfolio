@@ -454,8 +454,7 @@ section:not(.hero) {
     opacity: 1;
 }
 
-.hero-eyebrow,
-.hero-index {
+.hero-eyebrow {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: .19em;
@@ -717,10 +716,6 @@ html.motion-lite .hero-next-arrow {
     font-size: 18px;
 }
 
-.hero-index {
-    bottom: -88px;
-}
-
 .section-title h2 {
     margin-bottom: 12px;
     font-size: clamp(2.25rem, 4vw, 3.4rem);
@@ -858,13 +853,6 @@ footer {
     .achievement-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-}
-
-@media (max-width: 768px) {
-    .hero-index {
-        bottom: -52px;
-    }
-
 }
 
 /* What I Can Do: studio capability panels */
@@ -1487,13 +1475,6 @@ footer {
     text-align: left;
 }
 
-.contact-message {
-    max-width: 760px;
-    margin: 0 0 36px;
-    font-size: .9rem;
-    line-height: 1.9;
-}
-
 .sns-list {
     display: grid;
     gap: 12px;
@@ -1958,13 +1939,6 @@ footer {
 
     .contact-container {
         width: 100%;
-    }
-
-    .contact-message {
-        margin-bottom: 24px;
-        font-size: .84rem;
-        line-height: 1.85;
-        text-align: left;
     }
 
     .sns-list {
@@ -2570,8 +2544,7 @@ footer,
     color: var(--ui-ink);
 }
 
-.contact .section-title p,
-.contact-message {
+.contact .section-title p {
     color: var(--color-text);
 }
 
@@ -3145,13 +3118,6 @@ footer {
     color: #00a3e0;
 }
 
-.hero-index {
-    left: 0;
-    position: static;
-    margin-top: 40px;
-    color: var(--ui-sub);
-}
-
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: minmax(0, 1fr);
@@ -3202,9 +3168,6 @@ footer {
         min-height: 48px;
     }
 
-    .hero-index {
-        margin-top: 26px;
-    }
 }
 
 /* ========================================
@@ -3585,18 +3548,6 @@ footer {
     }
 }
 
-/* Hero: blinking "PRESS START" cursor */
-.hero-index span {
-    color: #00a3e0;
-    display: inline-block;
-    margin-right: 4px;
-    animation: press-start-blink 1.1s steps(2, jump-none) infinite;
-}
-
-@keyframes press-start-blink {
-    50% { opacity: 0; }
-}
-
 /* ========================================
    Game UI: Blog (message window + EXP)
 ======================================== */
@@ -3680,10 +3631,6 @@ footer {
 
 .blog-message.is-done .blog-message-cursor {
     opacity: 1;
-}
-
-@keyframes message-cursor {
-    50% { transform: translateY(4px); }
 }
 
 /* Article counter + EXP gauge */
@@ -4196,7 +4143,11 @@ section {
     animation: idle-bob 1.6s ease-in-out infinite;
 }
 
-/* Pause everything that is off screen to save battery and CPU */
+/* Pause everything that is off screen to save battery and CPU
+   （セクションの中身に加えて、js/main.js が1つずつ見ているカードや飾りは、それ自身も止める） */
+.is-offscreen,
+.is-offscreen::before,
+.is-offscreen::after,
 .is-offscreen *,
 .is-offscreen *::before,
 .is-offscreen *::after {
@@ -4472,8 +4423,7 @@ footer.has-peeker {
 }
 
 @media (max-width: 768px) {
-    .hero-eyebrow,
-    .hero-index {
+    .hero-eyebrow {
         font-size: 10px;
         letter-spacing: .1em;
     }
@@ -10397,7 +10347,6 @@ section[id] .section-title h2 {
 
 .motion-lite .status-state::before,
 .motion-lite .timeline-item[data-quest="now"]::before,
-.motion-lite .hero-index span,
 .motion-lite .blog-logo,
 .motion-lite .blog-logo::after,
 .motion-lite .article-badges .is-new,

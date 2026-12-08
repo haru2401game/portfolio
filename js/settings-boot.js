@@ -41,12 +41,7 @@
     };
     // まだ読み込んでいない画像の住所（src か data-src）
     window.imageUrlOf = (img) => (img ? img.getAttribute("src") || img.dataset.src || "" : "");
-    let saved = {};
-    try {
-        saved = JSON.parse(localStorage.getItem("pa-settings")) || {};
-    } catch {
-        saved = {};
-    }
+    const saved = paSettings.read(); // js/settings-store.js
 
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     let motion = saved.motion;

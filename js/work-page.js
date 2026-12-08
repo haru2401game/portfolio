@@ -8,12 +8,7 @@
     const video = document.querySelector(".wp-media video[data-src]");
     if (!video) return;
 
-    let motionOff = false;
-    try {
-        motionOff = JSON.parse(localStorage.getItem("pa-settings") || "{}").motion === "none";
-    } catch {
-        motionOff = false;
-    }
+    const motionOff = paSettings.read().motion === "none"; // js/settings-store.js
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = Boolean(navigator.connection && navigator.connection.saveData);
     if (motionOff || reduce || saveData) return;

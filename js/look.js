@@ -8,12 +8,7 @@
 
 (() => {
     const DEFAULT = "classic"; // 何も選んでいない人に見せるモード（トップと同じ CLASSIC）
-    let design = "";
-    try {
-        design = (JSON.parse(localStorage.getItem("pa-settings")) || {}).design || "";
-    } catch {
-        design = "";
-    }
+    let design = paSettings.read().design || ""; // js/settings-store.js
     const asked = new URLSearchParams(location.search).get("design");
     if (asked) design = asked === "new" ? "new" : "classic";
     const look = design === "new" || design === "classic" ? design : DEFAULT;

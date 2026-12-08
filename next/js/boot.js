@@ -1,7 +1,7 @@
 /* ========================================
    boot.js：ページを描く前に、設定を決める（<head> で読み込む）
 
-   ・設定は今のサイトと同じ localStorage の pa-settings を使う（どちらのデザインでも同じ設定になる）
+   ・設定は今のサイトと同じ pa-settings を使う（どちらのデザインでも同じ設定になる。読み書きは js/settings-store.js）
        motion: "default" | "lite" | "none"（アニメーション：デフォルト／軽量／なし）
        lang:   "ja" | "en"
    ・<html> に付けるクラス
@@ -13,12 +13,7 @@
 
 (() => {
     const root = document.documentElement;
-    let saved = {};
-    try {
-        saved = JSON.parse(localStorage.getItem("pa-settings")) || {};
-    } catch {
-        saved = {};
-    }
+    const saved = paSettings.read(); // js/settings-store.js
 
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     let motion = saved.motion;
