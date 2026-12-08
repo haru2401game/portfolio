@@ -501,12 +501,13 @@ if (fs.existsSync(OUT)) {
     }
 }
 
-// sitemap.xml：トップ（更新日はそのまま）＋作品ごとのページ
+// sitemap.xml：トップ（更新日は index.html の dateModified の日付）＋作品ごとのページ
 const sitemapFile = path.join(ROOT, "sitemap.xml");
 const oldSitemap = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, "utf8") : "";
-const topModified = (oldSitemap.match(new RegExp(`<loc>${SITE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}</loc>\\s*<lastmod>([^<]+)</lastmod>`)) || [])[1] || "";
+const pageModified = (fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/"dateModified": "(\d{4}-\d{2}-\d{2})T/) || [])[1];
+const topModified = pageModified || (oldSitemap.match(new RegExp(`<loc>${SITE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}</loc>\\s*<lastmod>([^<]+)</lastmod>`)) || [])[1] || "";
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- 検索エンジン向けのページ一覧（scripts/work-pages.js が作る。トップの更新日 lastmod は、大きく更新したら書き換える） -->
+<!-- 検索エンジン向けのページ一覧（scripts/work-pages.js が作る。トップの更新日 lastmod は、index.html の dateModified から自動で入る） -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>${SITE}</loc>${topModified ? `\n        <lastmod>${topModified}</lastmod>` : ""}

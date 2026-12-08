@@ -146,7 +146,7 @@ flowchart LR
 
 ### データの流れ
 
-- **作品・経歴の情報は HTML に書く**。数字（作品数・受賞数・開発歴など）、バッジ（RARE・TEAM）、絞り込み、ステータス画面、ワールドマップは、JavaScript がページ内の HTML から自動で作る
+- **作品は `data/works.js`、経歴は `data/timeline.js` に書く**。作品カードと Timeline は JavaScript がこのデータから作り、数字（作品数・受賞数・開発歴など）、バッジ（RARE・TEAM）、絞り込み、ステータス画面、ワールドマップも自動で作る（代表作2本・プロフィールなどの文章は `index.html` に書く）
 - **ブログの記事**は GitHub Actions が毎日 note の RSS から `data/blog.json` を作り直す。ファイルを直接開いたとき（`file://`）用に、同じ内容の `data/blog.js` も作る
 - **アクセス解析**は、ページ内のセクションを自動で見つけて記録する。セクションを追加・削除しても、解析側を直す必要はない
 - **アクセス解析**には「どちらのデザインで見られたか」（new / classic）も一緒に送り、2つのモードの見られ方を比べられる
@@ -163,6 +163,8 @@ portfolio/
 ├── works/                作品ごとのページ（検索に出る・リンクを貼るとカードが出る。scripts/work-pages.js が自動で作る）
 ├── css/
 │   ├── style.css         見た目
+│   ├── adventure.css     冒険の記録（Lv・クエスト）の見た目
+│   ├── design-switch.css モードの切り替え（NEW ⇄ CLASSIC）の演出（両モード共通）
 │   ├── work-page.css     作品ごとのページ（works/）の見た目
 │   └── work-next.css     作品ごとのページの「NEW モード」の見た目（js/look.js が切り替える）
 ├── js/
@@ -170,6 +172,9 @@ portfolio/
 │   ├── timeline.js       経歴データから Timeline を作る
 │   ├── main.js           基本の動き（自動集計・ポップアップ・タブ・スマホ表示など）
 │   ├── play.js           遊びの仕掛け（図鑑・トロフィー・隠しコマンド・ワールドマップなど）
+│   ├── adventure.js      レベル・経験値・クエスト・冒険の記録
+│   ├── design-switch.js  モードの切り替え（NEW ⇄ CLASSIC）と、前に選んだモードへの自動の移動（両モード共通）
+│   ├── notice.js         トップの期間限定のお知らせ（両モード共通。中身は data/notice.js）
 │   ├── settings-boot.js  設定（動き・言語）を、ページを描く前に反映
 │   ├── analytics.js      アクセス解析の送信
 │   ├── like.js           いいねボタン
@@ -183,13 +188,15 @@ portfolio/
 ├── data/
 │   ├── works.js          作品データ（Other Works の作品カード。作品の追加はここだけ）
 │   ├── timeline.js       経歴データ（Timeline。経歴の追加はここだけ）
+│   ├── notice.js         トップの期間限定のお知らせ（期限を過ぎると自動で出なくなる）
+│   ├── i18n-en.js        英語の辞書（日本語 → 英語）
 │   ├── blog.json         note の最新記事（自動更新）
 │   ├── blog.js           blog.json の写し（file:// で開いたとき用）
 │   └── profile.json      ページから数えられない数字（イベント参加数など）
 ├── scripts/
 │   ├── update-note.js    note の記事を取得するスクリプト
-│   ├── version-assets.js CSS・JS にバージョン番号を付ける＋ページに書いた作品数・note記事数をデータに合わせる（npm run assets。next/ も対象）
-│   └── work-pages.js     作品ごとのページ（works/）と sitemap.xml を作る（npm run assets でも一緒に動く）
+│   ├── version-assets.js CSS・JS にバージョン番号を付ける＋ページに書いた作品数・note記事数をデータに合わせる＋中身を変えたら更新日（dateModified）を今の日時にする（npm run assets。next/ も対象）
+│   └── work-pages.js     作品ごとのページ（works/）と sitemap.xml を作る（トップの lastmod は dateModified の日付。npm run assets でも一緒に動く）
 ├── next/                 NEW モード（https://haru2401game.github.io/portfolio/next/ ）
 │   ├── index.html        新デザインのページ本体（データ・画像は今のサイトと共通）
 │   ├── css/next.css      新デザインの見た目
@@ -200,8 +207,11 @@ portfolio/
 ├── tests/                自動テスト（npm test。使い方は tests/README.md）
 │   ├── run.mjs           テストを動かす本体（小さなサーバーとブラウザを起動）
 │   └── cases/            テストの中身（1-data / 2-page / 3-a11y / 4-controls / 5-next）
-├── .github/workflows/
-│   └── update-note.yml   毎日の自動更新
+├── .github/
+│   ├── workflows/
+│   │   ├── update-note.yml 毎日の note 記事の自動更新
+│   │   └── test.yml        push したときの自動テスト
+│   └── dependabot.yml    使っている部品の更新のお知らせ
 ├── images/               画像（WebP）・キャラクター・シェア用画像（ogp.png＝クラシック／ogp-next.png＝新デザイン）
 └── videos/               動画（トップの動画は、スマホ用の軽い版 -sm も用意。previews/ は作品カードの8秒プレビュー）
 ```
@@ -295,6 +305,7 @@ Canvas で描くランゲームです。
 | 経歴を追加する | `data/timeline.js` のいちばん下に、出来事を1つ書き足す（下の「経歴を追加するとき」） |
 | 受賞作にする | 受賞の経歴の本文に「作品名」と書く（カードのタイトルと同じ名前） |
 | イベント参加数を変える | `data/profile.json` の `eventCount` |
+| 受賞・SNS を増やす | 経歴（`data/timeline.js`）に加えて、`index.html` と `next/index.html` の構造化データ（`award`・`sameAs`）にも書き足す |
 | 外部の画像やスクリプトを使う | `index.html` 先頭の Content-Security-Policy に、読み込み元を追加 |
 | アイコンを増やす | `css/style.css` の「アイコン」の欄に、Font Awesome の SVG から1行追加（使い方は `<i class="fa-solid fa-○○">` のまま） |
 | 季節イベントを確認する | URL の末尾に `?season=halloween` など（`newyear` `spring` `halloween` `christmas` `winter`） |
@@ -467,10 +478,6 @@ npm test
 
 ---
 
-© 2026 HARUTA NAGAYA
-
----
-
 ## 2つのモード（NEW と CLASSIC）
 
 このサイトは、見る人に合わせた2つのモードを並べる「二刀流」です（2026/11 に、どちらかに絞らずこの形で行くと決めました）。トップは CLASSIC モード、NEW モードは `next/` にあります。
@@ -496,3 +503,7 @@ npm test
 ### NEW モードだけの文言を足したとき
 
 英語の辞書（`data/i18n-en.js`）にも英語を足してください。足し忘れは自動テスト（「英語に切り替えると日本語が残らず…」）が教えてくれます。
+
+---
+
+© 2026 HARUTA NAGAYA

@@ -850,7 +850,7 @@ private static bool IsValidTarget(IDamageable target)
     },
     {
         title: "〇×ゲーム",
-        image: "images/index/otherworks/〇×ゲーム.webp",
+        image: "images/index/otherworks/tic-tac-toe.webp",
         alt: "〇×ゲームのタイトル画面",
         genre: "2Dゲーム",
         tech: "C++",
@@ -860,7 +860,7 @@ private static bool IsValidTarget(IDamageable target)
         description: "自分の駒を3つ一直線に並べたら勝利",
         point: "C++ で、3×3の二次元配列で盤面を管理し、縦・横・斜めの勝利と引き分けを判定した。",
         link: "https://note.com/ha_03ru_01/n/n0cef8a71d489?magazine_key=md93091202e8f",
-        size: [771, 812],
+        size: [1280, 720],
         en: {
             title: "Tic-Tac-Toe",
             alt: "Tic-Tac-Toe title screen",

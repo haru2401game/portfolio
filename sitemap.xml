@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 検索エンジン向けのページ一覧（scripts/work-pages.js が作る。トップの更新日 lastmod は、大きく更新したら書き換える） -->
+<!-- 検索エンジン向けのページ一覧（scripts/work-pages.js が作る。トップの更新日 lastmod は、index.html の dateModified から自動で入る） -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://haru2401game.github.io/portfolio/</loc>
-        <lastmod>2026-11-05</lastmod>
+        <lastmod>2026-12-08</lastmod>
     </url>
     <url>
         <loc>https://haru2401game.github.io/portfolio/works/shishito/</loc>

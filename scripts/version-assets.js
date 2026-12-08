@@ -12,6 +12,7 @@
      node scripts/version-assets.js --check … 番号が古くないか確かめるだけ（自動テストが使う）
 
    ・ページに書いてある作品数・note の記事数（JavaScript が動く前の表示と、SNS のカードの説明文）も、データにそろえる
+   ・ページや作品・経歴のデータを変えたときは、検索エンジン向けの更新日（dateModified）も今の日時にする
    ※ data/blog.js は毎日自動で更新されるので、バージョン番号と自動テストの対象外（記事数は書きかえるだけ）
 ======================================== */
 
@@ -90,6 +91,45 @@ for (const page of ["index.html", "next/index.html"]) {
         if (after !== before) {
             fs.writeFileSync(full, after);
             outdated.push(`${page}（note の記事数）`);
+        }
+    }
+}
+
+// 5. 中身を変えたときは、検索エンジン向けの更新日（構造化データの dateModified）を今の日時にする
+//    ・index.html・next/index.html・data/works.js・data/timeline.js・data/profile.json を、最後のコミット（git の HEAD）と比べる
+//    ・バージョン番号・note の記事数・dateModified 自体の違いは、中身の変更として数えない
+//    ・sitemap.xml のトップの lastmod は、scripts/work-pages.js がこの日付から作る
+//    ※ 自動テスト（--check）では書きかえない。git が使えないときも何もしない
+if (!check) {
+    const { execFileSync } = require("child_process");
+    const CONTENT = ["index.html", "next/index.html", "data/works.js", "data/timeline.js", "data/profile.json"];
+    const normalize = (text) => text
+        .replace(/\r\n/g, "\n")
+        .replace(/\?v=[0-9a-f]+/g, "")
+        .replace(/"dateModified": "[^"]*"/g, "")
+        .replace(/(data-summary-stat="blogCount">|data-count="blog">)\d+/g, "$1");
+    const changed = CONTENT.filter((file) => {
+        if (!fs.existsSync(path.join(ROOT, file))) return false;
+        try {
+            const committed = execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+            return normalize(committed) !== normalize(fs.readFileSync(path.join(ROOT, file), "utf8"));
+        } catch {
+            return false;
+        }
+    });
+    if (changed.length) {
+        // 日本時間の "2026-12-08T14:00:00+09:00" の形（日付だけだと Google に注意される）
+        const now = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 19);
+        const stamp = `${now}+09:00`;
+        for (const page of ["index.html", "next/index.html"]) {
+            if (!fs.existsSync(path.join(ROOT, page))) continue;
+            const full = path.join(ROOT, page);
+            const before = fs.readFileSync(full, "utf8");
+            const after = before.replace(/"dateModified": "[^"]*"/, `"dateModified": "${stamp}"`);
+            if (after !== before) {
+                fs.writeFileSync(full, after);
+                outdated.push(`${page}（更新日 ${stamp.slice(0, 10)}）`);
+            }
         }
     }
 }
