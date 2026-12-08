@@ -11,7 +11,7 @@
                                作品ごとのページ（scripts/work-pages.js）も一緒に作り直す
      node scripts/version-assets.js --check … 番号が古くないか確かめるだけ（自動テストが使う）
 
-   ・ページに書いてある作品数・note の記事数（JavaScript が動く前の表示と、SNS のカードの説明文）も、データにそろえる
+   ・ページに書いてある作品数・受賞数・note の記事数（JavaScript が動く前の表示と、SNS のカードの説明文）も、データにそろえる
    ・ページや作品・経歴のデータを変えたときは、検索エンジン向けの更新日（dateModified）も今の日時にする
    ※ data/blog.js は毎日自動で更新されるので、バージョン番号と自動テストの対象外（記事数は書きかえるだけ）
 ======================================== */
@@ -51,6 +51,12 @@ for (const page of ["index.html", "404.html", "classic.html"]) {
     update(page, TARGET, (whole, attr, file) => (fs.existsSync(path.join(ROOT, file)) ? `${attr}="${file}?v=${hashOf(file)}"` : whole));
 }
 
+// 2-2. 404.html はどの深さの住所でも出るので、/portfolio/ から始まる住所で読み込んでいる
+const ABS_TARGET = /(src|href)="\/portfolio\/((?:js\/[\w-]+\.js)|(?:css\/[\w-]+\.css))(\?v=[0-9a-f]*)?"/g;
+if (fs.existsSync(path.join(ROOT, "404.html"))) {
+    update("404.html", ABS_TARGET, (whole, attr, file) => (fs.existsSync(path.join(ROOT, file)) ? `${attr}="/portfolio/${file}?v=${hashOf(file)}"` : whole));
+}
+
 // 3. NEW モード（next/index.html）。住所は next/ から見た場所（../js/… は今のサイトと共通のファイル）
 const NEXT_TARGET = /(src|href)="((?:\.\.\/)?(?:js\/[\w-]+\.js|css\/[\w-]+\.css|data\/(?:works|timeline|notice)\.js))(\?v=[0-9a-f]*)?"/g;
 if (fs.existsSync(path.join(ROOT, "next/index.html"))) {
@@ -62,6 +68,7 @@ if (fs.existsSync(path.join(ROOT, "next/index.html"))) {
 
 // 4. ページに書いてある数字（JavaScript が動く前の表示・SNS のカードの説明文）を、データにそろえる
 //    ・作品数：data/works.js の作品＋代表作2本（作品を足したら、ここも自動でそろう。自動テストも確かめる）
+//    ・受賞数：data/timeline.js の quest: "award" の数（自動テストも確かめる）
 //    ・note の記事数：data/blog.js（毎日自動で更新されるので、ここでは書きかえるだけで、自動テストでは確かめない）
 //    ※ ページを開いたあとは、どちらも JavaScript が同じデータから数字を入れ直す
 const vm = require("vm");
@@ -77,12 +84,18 @@ const loadWindow = (file) => {
 const works = loadWindow("data/works.js").WORKS;
 const blog = loadWindow("data/blog.js").BLOG_DATA;
 const workTotal = Array.isArray(works) ? works.length + 2 : 0;
+// 受賞数：経歴（data/timeline.js）で quest: "award" の出来事の数（ページを開いたあとに JavaScript が数えるのと同じ）
+const timeline = loadWindow("data/timeline.js").TIMELINE;
+const awardTotal = Array.isArray(timeline) ? timeline.filter((item) => item.quest === "award").length : 0;
 const blogCount = Number(blog?.articleCount) || 0;
 for (const page of ["index.html", "next/index.html"]) {
     if (!fs.existsSync(path.join(ROOT, page))) continue;
     if (workTotal) {
         update(page, /(data-summary-stat="gameCount">|data-count="works">)\d+(<)/g, (whole, head, tail) => `${head}${workTotal}${tail}`);
         update(page, /(など|のポートフォリオ。|・)\d+(作品)/g, (whole, head, tail) => `${head}${workTotal}${tail}`);
+    }
+    if (awardTotal) {
+        update(page, /(data-summary-stat="awardCount">|data-count="awards">)\d+(<)/g, (whole, head, tail) => `${head}${awardTotal}${tail}`);
     }
     if (blogCount && !check) {
         const full = path.join(ROOT, page);

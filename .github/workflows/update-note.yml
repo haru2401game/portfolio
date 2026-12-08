@@ -44,4 +44,7 @@ jobs:
 
         git commit -m "Update note articles" || exit 0
 
+        # 自分の push と同じころに動いたときは、先に GitHub の最新を取り込んでから push する（押し返されないように）
+        git pull --rebase origin main
+
         git push

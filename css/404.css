@@ -1,0 +1,310 @@
+/* 404 ページ（404.html）の見た目。CSP で inline の style を使わないように、外のファイルにしている */
+:root {
+    --ink: #111713;
+    --sub: #5b6560;
+    --line: #e1e7ef;
+    --panel: #f5f8fc;
+    --red: #d6363d;
+    --red-edge: #a8262c;
+    --dots: radial-gradient(rgba(17, 23, 19, .08) 1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    place-items: center;
+    padding: 24px 16px;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(214, 54, 61, .12), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(0, 163, 224, .1), transparent 40%),
+        var(--dots),
+        var(--panel);
+    color: var(--ink);
+    font-family: "Inter", "Noto Sans JP", "Yu Gothic", sans-serif;
+    text-align: center;
+}
+
+main {
+    width: min(100%, 680px);
+}
+
+.stage {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 3px 0 var(--line);
+    color: var(--sub);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+h1 {
+    margin: 0;
+    color: var(--red);
+    font-size: clamp(3rem, 13vw, 5.6rem);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: .95;
+    text-shadow: 4px 4px 0 var(--ink);
+    animation: hit .55s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+
+.message {
+    margin: 18px 0 4px;
+    font-size: 1.02rem;
+    font-weight: 800;
+}
+
+.sub {
+    margin: 0;
+    color: var(--sub);
+    font-size: .86rem;
+    line-height: 1.8;
+}
+
+/* ---------- Mini game ---------- */
+
+.game {
+    position: relative;
+    margin: 22px 0 0;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 0 var(--ink), 0 18px 36px rgba(20, 25, 30, .12);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.game-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.game-bar b {
+    color: #ffd54a;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-tip {
+    margin: 10px 0 0;
+    color: var(--sub);
+    font-size: .78rem;
+}
+
+.game-tip kbd {
+    padding: 1px 6px;
+    border: 1px solid #cfd8e3;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #fff;
+    font-family: inherit;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 0 var(--line);
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .15s ease;
+}
+
+.button.is-primary {
+    border-color: var(--red);
+    background: var(--red);
+    box-shadow: 0 5px 0 var(--red-edge);
+    color: #fff;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: translateY(3px);
+}
+
+.button:focus-visible,
+canvas:focus-visible {
+    outline: 3px solid #ffb300;
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@keyframes hit {
+    from { opacity: 0; transform: scale(1.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    h1 {
+        animation: none;
+    }
+}
+
+/* ========== 新デザイン（トップで新デザインを選んでいる人。js/look.js が <html data-look="new"> を付ける） ========== */
+.nf { display: none; }
+html[data-look="new"] body > main:not(.nf) { display: none; }
+html[data-look="new"] body {
+    position: relative;
+    display: block;
+    overflow-x: hidden;
+    padding: 0;
+    background: #fff;
+    color: #222;
+    text-align: left;
+}
+html[data-look="new"] body::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    width: min(40vw, 600px);
+    height: 100%;
+    background: #c8102e;
+    clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%);
+    content: "";
+    animation: nf-band 1s cubic-bezier(.22, .61, .36, 1) both;
+}
+html[data-look="new"] .nf {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(1180px, 100% - 48px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 48px 0;
+}
+.nf-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: #c8102e;
+    font-family: "Archivo", "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .24em;
+}
+.nf-kicker::before { width: 40px; height: 2px; background: currentColor; content: ""; }
+.nf h1 {
+    margin: 14px 0 0;
+    color: #222;
+    font-family: "Archivo", "Inter", sans-serif;
+    font-size: clamp(64px, 13vw, 200px);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .85;
+    text-shadow: none;
+    animation: none;
+}
+.nf h1 span { display: block; }
+.nf-message { margin: 28px 0 0; font-size: 18px; font-weight: 700; }
+.nf-sub { margin: 8px 0 0; color: #616161; font-size: 14px; line-height: 1.9; }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.nf-button {
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 240px;
+    min-height: 56px;
+    padding: 0 22px;
+    overflow: hidden;
+    border: 1px solid #222;
+    background: #222;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .3s, border-color .3s;
+}
+.nf-button.is-sub { background: #fff; color: #222; }
+.nf-button::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #c8102e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s cubic-bezier(.22, .61, .36, 1);
+    content: "";
+}
+.nf-button::after { font-family: "Archivo", sans-serif; content: "→"; }
+.nf-button:hover { border-color: #c8102e; color: #fff; }
+.nf-button:hover::before { transform: scaleX(1); }
+.nf-button:focus-visible { outline: 3px solid #c8102e; outline-offset: 3px; }
+.nf-foot { margin: 48px 0 0; color: #9a9a9a; font-family: "Archivo", "Inter", sans-serif; font-size: 11px; letter-spacing: .24em; }
+html[data-look="new"] .nf-kicker,
+html[data-look="new"] .nf h1 span,
+html[data-look="new"] .nf-message,
+html[data-look="new"] .nf-sub,
+html[data-look="new"] .nf-actions { animation: nf-rise .8s cubic-bezier(.22, .61, .36, 1) both; }
+html[data-look="new"] .nf h1 span:nth-child(1) { animation-delay: .1s; }
+html[data-look="new"] .nf h1 span:nth-child(2) { animation-delay: .2s; }
+html[data-look="new"] .nf-message { animation-delay: .35s; }
+html[data-look="new"] .nf-sub { animation-delay: .42s; }
+html[data-look="new"] .nf-actions { animation-delay: .5s; }
+@keyframes nf-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes nf-band { from { opacity: 0; transform: translateX(30%); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+    html[data-look="new"] body::before { width: 48vw; height: 120px; }
+    .nf-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-look="new"] *,
+    html[data-look="new"] body::before { animation: none !important; transition: none !important; }
+}

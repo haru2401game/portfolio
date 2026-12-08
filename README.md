@@ -158,13 +158,14 @@ flowchart LR
 ```
 portfolio/
 ├── index.html            ページ本体（内容はすべてここに書く）
-├── 404.html              ページが見つからないとき（クラシック：ミニゲーム／新デザイン：落ち着いた案内）
+├── 404.html              ページが見つからないとき（クラシック：ミニゲーム／新デザイン：落ち着いた案内。見た目は css/404.css、動きは js/404.js）
 ├── sitemap.xml           検索エンジン向けのページ一覧
 ├── works/                作品ごとのページ（検索に出る・リンクを貼るとカードが出る。scripts/work-pages.js が自動で作る）
 ├── css/
 │   ├── style.css         見た目
 │   ├── adventure.css     冒険の記録（Lv・クエスト）の見た目
 │   ├── design-switch.css モードの切り替え（NEW ⇄ CLASSIC）の演出（両モード共通）
+│   ├── 404.css           404 ページの見た目
 │   ├── work-page.css     作品ごとのページ（works/）の見た目
 │   └── work-next.css     作品ごとのページの「NEW モード」の見た目（js/look.js が切り替える）
 ├── js/
@@ -184,6 +185,7 @@ portfolio/
 │   ├── result-card.js    エンディングのリザルト画像（クラシック）
 │   ├── gamepad.js        ゲームパッド操作
 │   ├── work-page.js      作品ごとのページ（works/）のプレイ映像
+│   ├── 404.js            404 ページのミニゲーム
 │   └── i18n.js           日本語 ⇄ 英語の切り替え（辞書は data/i18n-en.js）
 ├── data/
 │   ├── works.js          作品データ（Other Works の作品カード。作品の追加はここだけ）
@@ -266,7 +268,7 @@ Google Analytics などは使わず、必要な情報だけを集める解析を
 - IP アドレスは保存しない
 - 自分の閲覧は URL に `?notrack` を付けて一度開けば除外できる
 
-### 5. 404 ミニゲーム（`404.html`）
+### 5. 404 ミニゲーム（`404.html`・`js/404.js`）
 
 Canvas で描くランゲームです。
 
