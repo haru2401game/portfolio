@@ -17,7 +17,7 @@
      ★member       制作人数（数字。2以上で TEAM の印が付く）
      ★role         担当（「未完成」を含むと WIP の印が付く）
      ★description  ひとこと説明
-     ★link         詳細ページ（note の記事など）の URL
+      link         詳細ページ（note の記事など）の URL。まだないときは省略できる（「詳細を見る」が出なくなる）
       play         ブラウザで遊べる場所の URL（unityroom・itch.io など）。書くと「▶ PLAYABLE」の印と「遊ぶ」ボタンが出て、絞り込みの「▶ 遊べる」に入る
       size         画像の幅と高さ [幅, 高さ]（省略すると 16:9 として扱う）
       preview      プレイ映像（videos/previews/ の8秒動画。省略すると映像なし）
@@ -39,6 +39,27 @@
 ======================================== */
 
 window.WORKS = [
+    {
+        title: "RUN UNBOUND GUN",
+        image: "images/index/otherworks/RunUnboundGun.webp",
+        size: [1280, 716],
+        alt: "RUN UNBOUND GUNのタイトル画面",
+        genre: "3Dアクションシューティング・FPS",
+        tech: "Unity C# GitHub",
+        period: "2026/11 ~ 12",
+        member: 6,
+        role: "タイトル・リザルトシーン ポーズ画面・設定画面",
+        description: "走れ。生き残れ。",   // 仮：PV のコピー。ひとこと説明が決まったら差し替える
+        // link: "",   // 詳細ページ（note など）ができたら書く
+        preview: "videos/previews/run-unbound-gun.mp4",
+        video: "videos/works/run-unbound-gun.mp4",
+        en: {
+            alt: "RUN UNBOUND GUN title screen",
+            genre: "3D action shooter / FPS",
+            role: "Title & result scenes, pause & settings screens",
+            description: "Run. Survive.",
+        },
+    },
     {
         title: "EMBERFALL",
         id: "3d-challenge-06",   // タイトルを変える前の作品リンク（…#work=3d-challenge-06・works/3d-challenge-06/）を切らないため

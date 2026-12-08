@@ -622,6 +622,8 @@ window.I18N_EN = {
         "総合1位": "#1 overall",
         "企業賞": "Company Award",
         "クリエイティブ賞": "Creative Award",
+        "優秀賞": "Excellence Award",
+        "準優秀賞": "Runner-up Award",
         "AWARD": "AWARD",
         "本文へ移動": "Skip to content",
         "新デザインの試作版です。気になる点を教えてください。": "This is a beta of the new design. Feedback welcome.",
@@ -901,14 +903,17 @@ window.I18N_EN = {
         "部活動内のコンテスト TRiGG で": "in a national vocational school competition,",
         "「ししとう」が優秀賞を受賞": "SHISHITO won the Excellence Award",
         "PVのみで評価される入学事務局賞も受賞": "plus the Admissions Office Award, judged on PVs alone",
-        "同じ TRiGG で": "At the same TRiGG contest,",
+        "部活動内コンテスト TRiGG にて": "At TRiGG, a club contest,",
         "「RUN UNBOUND GUN」が準優秀賞を受賞": "RUN UNBOUND GUN won the Runner-up Award",
-        "こちらも入学事務局賞を受賞": "and also the Admissions Office Award",
+        "入学事務局賞（PVのみの評価）も受賞": "plus the Admissions Office Award (judged on PVs alone)",
         "「ししとう」のタイトル画面の前で表彰を受けるチームメンバー": "Team members receiving the award in front of the SHISHITO title screen",
         "TRiGG：「ししとう」で優秀賞を受賞": "TRiGG: Excellence Award for SHISHITO",
         "「RUN UNBOUND GUN」のタイトル画面の前に並ぶチームメンバー": "Team members in front of the RUN UNBOUND GUN title screen",
         "TRiGG：「RUN UNBOUND GUN」で準優秀賞を受賞": "TRiGG: Runner-up Award for RUN UNBOUND GUN",
-        "部活動内コンテスト TRiGG で優秀賞・入学事務局賞を受賞": "Won the Excellence Award and Admissions Office Award at TRiGG, a club contest"
+        "部活動内コンテスト TRiGG で優秀賞・入学事務局賞を受賞": "Won the Excellence Award and Admissions Office Award at TRiGG, a club contest",
+        "3Dアクションシューティング・FPS": "3D action shooter / FPS",
+        "タイトル・リザルトシーン ポーズ画面・設定画面": "Title & result scenes, pause & settings screens",
+        "走れ。生き残れ。": "Run. Survive."
     },
     "patterns": [
         [

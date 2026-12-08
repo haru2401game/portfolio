@@ -11,7 +11,7 @@
     const works = Array.isArray(window.WORKS) ? window.WORKS : [];
     if (!list || !works.length) return;
 
-    const REQUIRED = ["title", "image", "alt", "genre", "tech", "period", "member", "role", "description", "link"];
+    const REQUIRED = ["title", "image", "alt", "genre", "tech", "period", "member", "role", "description"];
     const english = (window.I18N_WORKS = window.I18N_WORKS || {});
 
     // 英語の対応を登録する（日本語 → 英語。英語が書かれていない項目は日本語のまま）
@@ -86,12 +86,15 @@
             el("p", "work-point", work.point || ""),
         );
 
+        // 詳細ページ（note など）がまだない作品は「詳細を見る」を出さない
         const href = safeLink(work.link);
-        const link = el("a", "work-link", "詳細を見る");
-        if (href) link.href = href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        content.append(link);
+        if (href) {
+            const link = el("a", "work-link", "詳細を見る");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            content.append(link);
+        }
 
         card.append(image, content);
         fragment.append(card);

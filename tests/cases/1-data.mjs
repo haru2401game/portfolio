@@ -18,7 +18,7 @@ const loadData = (siteDir, file) => {
     return window;
 };
 
-const REQUIRED = ["title", "image", "alt", "genre", "tech", "period", "member", "role", "description", "link"];
+const REQUIRED = ["title", "image", "alt", "genre", "tech", "period", "member", "role", "description"]; // link（詳細ページ）はまだない作品もあるので必須にしない
 
 const nameOf = (work, index) => `${index + 1}番目「${work?.title || "名前なし"}」`;
 const isOutsideLink = (url) => /^https?:\/\//i.test(url);

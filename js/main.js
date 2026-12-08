@@ -2251,7 +2251,7 @@ document.querySelectorAll(".mail-copy").forEach((button) => {
             part("play-label").textContent = where ? `▶ ${where} で遊ぶ` : "▶ ブラウザで遊ぶ";
         }
 
-        const source = card.querySelector("a.work-link, a[href]");
+        const source = card.querySelector("a.work-link[href]");
         const link = part("link");
         link.hidden = !source;
         if (source) link.href = source.href;

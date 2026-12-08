@@ -207,9 +207,9 @@ window.TIMELINE = [
         date: "2026.12",
         title: "TRiGGで準優秀賞",
         text: [
-            "同じ TRiGG で",
+            "部活動内コンテスト TRiGG にて",
             "「RUN UNBOUND GUN」が準優秀賞を受賞",
-            "こちらも入学事務局賞を受賞",
+            "入学事務局賞（PVのみの評価）も受賞",
         ],
         photo: {
             image: "images/index/TimeLine/trigg-rug.webp",
