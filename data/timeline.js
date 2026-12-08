@@ -186,6 +186,39 @@ window.TIMELINE = [
         },
     },
     {
+        quest: "award",
+        date: "2026.12",
+        title: "TRiGGで優秀賞",
+        text: [
+            "全国専門学校コンペティションへの応募枠をかけた",
+            "部活動内のコンテスト TRiGG で",
+            "「ししとう」が優秀賞を受賞",
+            "PVのみで評価される入学事務局賞も受賞",
+        ],
+        photo: {
+            image: "images/index/TimeLine/trigg-shishito.webp",
+            alt: "「ししとう」のタイトル画面の前で表彰を受けるチームメンバー",
+            size: [1024, 576],
+            caption: "TRiGG：「ししとう」で優秀賞を受賞",
+        },
+    },
+    {
+        quest: "award",
+        date: "2026.12",
+        title: "TRiGGで準優秀賞",
+        text: [
+            "同じ TRiGG で",
+            "「RUN UNBOUND GUN」が準優秀賞を受賞",
+            "こちらも入学事務局賞を受賞",
+        ],
+        photo: {
+            image: "images/index/TimeLine/trigg-rug.webp",
+            alt: "「RUN UNBOUND GUN」のタイトル画面の前に並ぶチームメンバー",
+            size: [768, 431],
+            caption: "TRiGG：「RUN UNBOUND GUN」で準優秀賞を受賞",
+        },
+    },
+    {
         quest: "now",
         date: "2026.10",
         title: "3Dゲーム制作",

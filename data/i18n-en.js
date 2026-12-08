@@ -894,7 +894,21 @@ window.I18N_EN = {
         "▶ 代表作をブラウザで遊ぶ": "▶ Play my main works in your browser",
         "代表作をブラウザで遊ぶ": "Play my main works in your browser",
         "2D格闘 ／ 東京ゲームショウ2026 出展": "2D fighting / Tokyo Game Show 2026",
-        "2Dアクション ／ IGCC グランプリ": "2D action / IGCC Grand Prix"
+        "2Dアクション ／ IGCC グランプリ": "2D action / IGCC Grand Prix",
+        "TRiGGで優秀賞": "TRiGG: Excellence Award",
+        "TRiGGで準優秀賞": "TRiGG: Runner-up Award",
+        "全国専門学校コンペティションへの応募枠をかけた": "At TRiGG, a club contest for an entry slot",
+        "部活動内のコンテスト TRiGG で": "in a national vocational school competition,",
+        "「ししとう」が優秀賞を受賞": "SHISHITO won the Excellence Award",
+        "PVのみで評価される入学事務局賞も受賞": "plus the Admissions Office Award, judged on PVs alone",
+        "同じ TRiGG で": "At the same TRiGG contest,",
+        "「RUN UNBOUND GUN」が準優秀賞を受賞": "RUN UNBOUND GUN won the Runner-up Award",
+        "こちらも入学事務局賞を受賞": "and also the Admissions Office Award",
+        "「ししとう」のタイトル画面の前で表彰を受けるチームメンバー": "Team members receiving the award in front of the SHISHITO title screen",
+        "TRiGG：「ししとう」で優秀賞を受賞": "TRiGG: Excellence Award for SHISHITO",
+        "「RUN UNBOUND GUN」のタイトル画面の前に並ぶチームメンバー": "Team members in front of the RUN UNBOUND GUN title screen",
+        "TRiGG：「RUN UNBOUND GUN」で準優秀賞を受賞": "TRiGG: Runner-up Award for RUN UNBOUND GUN",
+        "部活動内コンテスト TRiGG で優秀賞・入学事務局賞を受賞": "Won the Excellence Award and Admissions Office Award at TRiGG, a club contest"
     },
     "patterns": [
         [
