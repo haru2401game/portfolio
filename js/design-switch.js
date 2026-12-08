@@ -24,8 +24,25 @@
         const meta = document.querySelector(`meta[name="pa-design-${design}"]`);
         if (!meta) return null;
         const url = new URL(meta.getAttribute("content") || "./", location.href);
+        // URL の後ろの指定（?notrack・?from=qr など）も持っていく。?design= は役目を終えたので外す
+        const params = new URLSearchParams(location.search);
+        params.delete("design");
+        url.search = params.toString();
         url.hash = location.hash.startsWith("#work=") ? location.hash : "";
         return url.href;
+    };
+
+    // ページを描く前に自動で移動するとき、どこから来たか（X・検索など）を移動先のアクセス解析へ渡す
+    // （移動すると document.referrer が自分のページになり、「直接」と数えられてしまうため）
+    const goAuto = (url) => {
+        try {
+            if (document.referrer && new URL(document.referrer).hostname !== location.hostname) {
+                sessionStorage.setItem("pa-referrer", document.referrer);
+            }
+        } catch {
+            /* 渡せなくても移動はする */
+        }
+        location.replace(url);
     };
 
     const readSettings = () => {
@@ -54,11 +71,11 @@
         const asked = params.get("design") === "new" ? "new" : "classic";
         saveDesign(asked);
         if (asked !== current && urlOf(asked)) {
-            location.replace(urlOf(asked));
+            goAuto(urlOf(asked));
             return;
         }
     } else if ((saved === "new" || saved === "classic") && saved !== current && urlOf(saved)) {
-        location.replace(urlOf(saved));
+        goAuto(urlOf(saved));
         return;
     }
 

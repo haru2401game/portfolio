@@ -1,5 +1,5 @@
 window.BLOG_DATA = {
-    "articleCount": 0,
+    "articleCount": 286,
     "articles": [
         {
             "title": "高校2年でIT国家資格3つに合格！16歳が実践した「合格必勝法」とは？",

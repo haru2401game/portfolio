@@ -3,7 +3,16 @@ const fs = require("fs");
 const axios = require("axios");
 const cheerio = require("cheerio");
 
-const parser = new Parser();
+const parser = new Parser({ timeout: 20000 });
+
+// note への通信は 20 秒で諦める（止まったまま GitHub Actions を何時間も待たせないため）
+const http = axios.create({
+    timeout: 20000,
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; portfolio-update-note; +https://haru2401game.github.io/portfolio/)" }
+});
+
+const CREATOR_API_URL = "https://note.com/api/v2/creators/ha_03ru_01";
+const BLOG_JSON = "data/blog.json";
 
 const RSS_URL = "https://note.com/ha_03ru_01/rss";
 const PROFILE_URL = "https://note.com/ha_03ru_01";
@@ -17,7 +26,7 @@ async function getThumbnail(url)
 {
     try
     {
-        const response = await axios.get(url);
+        const response = await http.get(url);
 
         const $ = cheerio.load(response.data);
 
@@ -32,45 +41,69 @@ async function getThumbnail(url)
 
 // ======================================
 // 記事数取得
+// ・1. note の公開 API（noteCount）  2. プロフィールページの中の数字  の順に試す
+// ・どちらも取れないときは 0 を返す（main で「前回の数＋新しい記事の数」にする）
+// ・記事タイトルの「#番号」は日記の通し番号で、記事の総数ではないので使わない
 // ======================================
 
 async function getArticleCount()
 {
     try
     {
-        const response = await axios.get(PROFILE_URL);
+        const response = await http.get(CREATOR_API_URL);
+        const count = Number(response.data?.data?.noteCount);
 
-        // __NEXT_DATA__ を取得
-        const match = response.data.match(
-            /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
-        );
-
-        if(!match)
+        if (Number.isInteger(count) && count > 0)
         {
-            return 0;
+            return count;
         }
-
-        const json = JSON.parse(match[1]);
-
-        // JSON全体から articleCount を探す
-        const text = JSON.stringify(json);
-
-        const countMatch = text.match(/"articleCount":([0-9]+)/);
-
-        if(countMatch)
-        {
-            return Number(countMatch[1]);
-        }
-
-        return 0;
     }
     catch(error)
     {
-        console.log(error);
+        console.log("記事数（API）を取得できませんでした:", error.message);
+    }
 
-        return 0;
+    try
+    {
+        const response = await http.get(PROFILE_URL);
+        const html = String(response.data);
+        const countMatch = html.match(/"(?:noteCount|articleCount)"\s*:\s*([0-9]+)/);
+
+        if (countMatch && Number(countMatch[1]) > 0)
+        {
+            return Number(countMatch[1]);
+        }
+    }
+    catch(error)
+    {
+        console.log("記事数（プロフィール）を取得できませんでした:", error.message);
+    }
+
+    return 0;
+}
+
+
+// ======================================
+// 前回の blog.json を読む（無い・壊れているときは空）
+// ======================================
+
+function readPrevious()
+{
+    try
+    {
+        const data = JSON.parse(fs.readFileSync(BLOG_JSON, "utf8"));
+
+        return {
+            articleCount: Number(data.articleCount) || 0,
+            articles: Array.isArray(data.articles) ? data.articles : []
+        };
+    }
+    catch
+    {
+        return { articleCount: 0, articles: [] };
     }
 }
+
 
 // ======================================
 // 日付整形
@@ -122,17 +155,31 @@ function stripHtml(html)
 async function main()
 {
     const feed = await parser.parseURL(RSS_URL);
-
-    // 最新記事タイトルから記事数取得
-    let articleCount = 0;
-
     const feedItems = Array.isArray(feed.items) ? feed.items : [];
-    const latestTitle = feedItems[0]?.title || "";
-    const match = latestTitle.match(/#(\d+)/);
 
-    articleCount = match
-        ? Number(match[1])
-        : await getArticleCount();
+    // RSS が空のときは、表示中の記事を消さないように何も書き換えない
+    if(feedItems.length === 0)
+    {
+        console.log("RSS に記事がありませんでした。blog.json はそのままにします。");
+        return;
+    }
+
+    const previous = readPrevious();
+
+    // 記事数：取れた数を使う。取れないときは「前回の数＋前回から増えた記事の数」（0 で上書きしない）
+    let articleCount = await getArticleCount();
+
+    if(articleCount === 0)
+    {
+        const knownUrls = new Set(previous.articles.map((article) => article.url));
+        // RSS は新しい順なので、前回の記事が出てくるまでの件数が「増えた記事」
+        const firstKnown = feedItems.findIndex((item) => knownUrls.has(item.link));
+        const added = previous.articles.length === 0 || firstKnown === -1 ? 0 : firstKnown;
+
+        articleCount = previous.articleCount + added;
+
+        console.log(`記事数を取得できなかったので、前回の数（${previous.articleCount}）＋新しい記事（${added}）にします。`);
+    }
 
     const articles = [];
 
@@ -164,7 +211,7 @@ async function main()
 
     fs.writeFileSync(
 
-        "data/blog.json",
+        BLOG_JSON,
 
         JSON.stringify({
 
@@ -203,4 +250,9 @@ async function main()
     console.log("================================");
 }
 
-main();
+main().catch((error) =>
+{
+    // 失敗したら GitHub Actions を失敗にする（メールで気づける）。blog.json は書き換えない
+    console.error("note の記事を更新できませんでした:", error);
+    process.exitCode = 1;
+});

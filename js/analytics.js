@@ -103,6 +103,12 @@
         if (document.referrer && new URL(document.referrer).hostname !== location.hostname) {
             referrer = document.referrer;
         }
+        // 前に選んだデザインへ自動で移動してきたときは、移動する前のページが受け取った「来た元」を使う（js/design-switch.js）
+        const handed = sessionStorage.getItem("pa-referrer");
+        if (handed) {
+            sessionStorage.removeItem("pa-referrer");
+            if (!referrer && /^https?:\/\//.test(handed)) referrer = handed;
+        }
         // URL に ?from=○○ が付いていたら、それを「来た元」として使う（例：名刺・展示の QR コードは ?from=qr）
         // 英数字・点・ハイフンだけを受け取り、使ったら URL から消す
         const params = new URLSearchParams(location.search);
