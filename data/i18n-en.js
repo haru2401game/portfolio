@@ -899,8 +899,8 @@ window.I18N_EN = {
         "2Dアクション ／ IGCC グランプリ": "2D action / IGCC Grand Prix",
         "TRiGGで優秀賞": "TRiGG: Excellence Award",
         "TRiGGで準優秀賞": "TRiGG: Runner-up Award",
-        "全国専門学校コンペティションへの応募枠をかけた": "At TRiGG, a club contest for an entry slot",
-        "部活動内のコンテスト TRiGG で": "in a national vocational school competition,",
+        "全国専門学校ゲームコンペティションへの応募枠をかけた": "At TRiGG, a club contest for an entry slot",
+        "部活動内のコンテスト TRiGG で": "in a national vocational school game competition,",
         "「ししとう」が優秀賞を受賞": "SHISHITO won the Excellence Award",
         "PVのみで評価される入学事務局賞も受賞": "plus the Admissions Office Award, judged on PVs alone",
         "部活動内コンテスト TRiGG にて": "At TRiGG, a club contest,",
@@ -913,7 +913,8 @@ window.I18N_EN = {
         "部活動内コンテスト TRiGG で優秀賞・入学事務局賞を受賞": "Won the Excellence Award and Admissions Office Award at TRiGG, a club contest",
         "3Dアクションシューティング・FPS": "3D action shooter / FPS",
         "タイトル・リザルトシーン ポーズ画面・設定画面": "Title & result scenes, pause & settings screens",
-        "撃て、走れ、生き残れ。": "Shoot. Run. Survive."
+        "撃て、走れ、生き残れ。": "Shoot. Run. Survive.",
+        "初めてリーダーではなく1メンバーとして参加し、不満をためずに、譲れないことは早めに本音で話し合う大切さを実感した。": "This was my first time joining as a team member rather than the leader. I learned how important it is not to let frustrations build up, and to talk honestly and early about the things I can't compromise on."
     },
     "patterns": [
         [

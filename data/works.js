@@ -50,7 +50,9 @@ window.WORKS = [
         member: 6,
         role: "タイトル・リザルトシーン ポーズ画面・設定画面",
         description: "撃て、走れ、生き残れ。",
-        // link: "",   // 詳細ページ（note など）ができたら書く
+        link: "https://note.com/ha_03ru_01/n/n7b3ca2edbfc5",
+        point: "タイトル・リザルト・ポーズ・設定画面を担当。タイトルはキーボード・マウス・コントローラーのどれでも操作でき、設定画面のマウス感度と音量は保存されるようにした。初めて挑戦したキーコンフィグも実装し、リザルトは負けた直後にすぐ再挑戦できる作りにした。",
+        learned: "初めてリーダーではなく1メンバーとして参加し、不満をためずに、譲れないことは早めに本音で話し合う大切さを実感した。",
         preview: "videos/previews/run-unbound-gun.mp4",
         video: "videos/works/run-unbound-gun.mp4",
         en: {
@@ -58,6 +60,7 @@ window.WORKS = [
             genre: "3D action shooter / FPS",
             role: "Title & result scenes, pause & settings screens",
             description: "Shoot. Run. Survive.",
+            point: "Built the title, result, pause and settings screens. The title screen works with keyboard, mouse or controller, and mouse sensitivity and volume are saved from the settings screen. I also implemented key config for the first time, and made the result screen let you retry right after losing.",
         },
     },
     {
