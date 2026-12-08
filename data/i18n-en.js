@@ -913,7 +913,7 @@ window.I18N_EN = {
         "部活動内コンテスト TRiGG で優秀賞・入学事務局賞を受賞": "Won the Excellence Award and Admissions Office Award at TRiGG, a club contest",
         "3Dアクションシューティング・FPS": "3D action shooter / FPS",
         "タイトル・リザルトシーン ポーズ画面・設定画面": "Title & result scenes, pause & settings screens",
-        "走れ。生き残れ。": "Run. Survive."
+        "撃て、走れ、生き残れ。": "Shoot. Run. Survive."
     },
     "patterns": [
         [

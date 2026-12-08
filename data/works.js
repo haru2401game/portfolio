@@ -49,7 +49,7 @@ window.WORKS = [
         period: "2026/11 ~ 12",
         member: 6,
         role: "タイトル・リザルトシーン ポーズ画面・設定画面",
-        description: "走れ。生き残れ。",   // 仮：PV のコピー。ひとこと説明が決まったら差し替える
+        description: "撃て、走れ、生き残れ。",
         // link: "",   // 詳細ページ（note など）ができたら書く
         preview: "videos/previews/run-unbound-gun.mp4",
         video: "videos/works/run-unbound-gun.mp4",
@@ -57,7 +57,7 @@ window.WORKS = [
             alt: "RUN UNBOUND GUN title screen",
             genre: "3D action shooter / FPS",
             role: "Title & result scenes, pause & settings screens",
-            description: "Run. Survive.",
+            description: "Shoot. Run. Survive.",
         },
     },
     {
