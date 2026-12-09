@@ -59,6 +59,8 @@
         if (work.preview) card.dataset.preview = work.preview;
         // ブラウザで遊べる場所（https の URL だけ）。カードの印・詳しい画面の「遊ぶ」ボタン・絞り込みで使う（main.js）
         if (/^https:\/\//i.test(String(work.play || "").trim())) card.dataset.play = String(work.play).trim();
+        // ソースコードの GitHub（https://github.com/ の URL だけ）。詳しい画面の「GitHub でコードを見る」ボタンで使う（main.js）
+        if (/^https:\/\/github\.com\//i.test(String(work.github || "").trim())) card.dataset.github = String(work.github).trim();
 
         const [width, height] = Array.isArray(work.size) && work.size.length === 2 ? work.size : [1280, 720];
         const image = el("img");

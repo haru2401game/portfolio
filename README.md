@@ -288,7 +288,7 @@ Canvas で描くランゲームです。
 
 ### 7. 品質の確認
 
-`tests/` に自動テスト（70項目。うち NEW モード用 21項目）があります。Playwright（ブラウザを自動で操作するツール）でページを開き、次のことを確かめます。
+`tests/` に自動テスト（71項目。うち NEW モード用 21項目）があります。Playwright（ブラウザを自動で操作するツール）でページを開き、次のことを確かめます。
 
 - 作品データ（`data/works.js`）の書き忘れ・画像や動画のファイル切れ・リンク切れ
 - 検索エンジン向けの情報（`index.html` の構造化データ）の書き間違い
@@ -350,6 +350,7 @@ npm test         # 自動テスト
         link: "https://note.com/ha_03ru_01/n/記事のID",
         // ここから下は、なくてもよい
         play: "https://unityroom.com/games/ゲームのID",   // ブラウザで遊べる場所
+        github: "https://github.com/haru2401game/リポジトリ名",   // ソースコード（公開リポジトリ）
         preview: "videos/previews/名前.mp4",
         learned: "この作品で学んだこと（1〜3文。作品ページに「LEARNED」として出る）",
         en: {
@@ -375,7 +376,7 @@ npm test         # 自動テスト
 - 代表作（ししとう・Falien）は、プレイ映像・技術の見どころ（課題 → 解決 → 結果）・チーム開発・写真も載る（`scripts/work-pages.js` の `MAIN_WORKS`）
 5. 自動テストを動かす（`npm test`）。書き忘れやファイル名の間違いがあれば教えてくれる
 
-- 自動で付くもの：STAGE 番号・作品数・TEAM ×人数（`member` が2以上）・WIP（`role` に「未完成」）・▶ PLAYABLE と「▶ unityroom で遊ぶ」ボタン（`play` を書いたとき）・絞り込み（`tech` に Unity / C++ / DirectX、`genre` に 3D）・スキル集計
+- 自動で付くもの：STAGE 番号・作品数・TEAM ×人数（`member` が2以上）・WIP（`role` に「未完成」）・▶ PLAYABLE と「▶ unityroom で遊ぶ」ボタン（`play` を書いたとき）・「GitHub でコードを見る」ボタン（`github` を書いたとき。リポジトリは公開にしておく）・絞り込み（`tech` に Unity / C++ / DirectX、`genre` に 3D）・スキル集計
 - 受賞作にするには：経歴（Timeline）の受賞の文に「作品名」を書く（`title` と同じ名前）。★RARE とピックアップに自動で出る
 - `en` を書かない項目は、英語表示でも日本語のまま出る。人数（`member`）の英語は自動
 - 書き忘れた項目があると、ブラウザの開発者ツール（F12）の Console に「○番目の作品に △△ がありません」と出る

@@ -800,6 +800,10 @@
         const link = safeUrl(work.link);
         v("link").hidden = !link;
         if (link) v("link").href = link;
+        // ソースコードの GitHub（https://github.com/ の URL だけ。data/works.js の github）
+        const github = /^https:\/\/github\.com\//i.test(String(work.github || "").trim()) ? String(work.github).trim() : "";
+        v("github").hidden = !github;
+        if (github) v("github").href = github;
         const list = visibleIndexes();
         const pos = list.indexOf(index);
         v("pos").textContent = pos >= 0 ? `${pos + 1} / ${list.length}` : "";

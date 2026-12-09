@@ -19,6 +19,8 @@
      ★description  ひとこと説明
       link         詳細ページ（note の記事など）の URL。まだないときは省略できる（「詳細を見る」が出なくなる）
       play         ブラウザで遊べる場所の URL（unityroom・itch.io など）。書くと「▶ PLAYABLE」の印と「遊ぶ」ボタンが出て、絞り込みの「▶ 遊べる」に入る
+      github       ソースコードを公開している GitHub のリポジトリの URL（https://github.com/ で始まるものだけ）
+                   書くと、作品の詳しい画面と作品ページに「GitHub でコードを見る」ボタンが出る（リポジトリは公開（Public）にしておく）
       size         画像の幅と高さ [幅, 高さ]（省略すると 16:9 として扱う）
       preview      プレイ映像（videos/previews/ の8秒動画。省略すると映像なし）
       video        紹介動画（YouTube の URL か、サイトに置いた動画 videos/works/○○.mp4）。書くと、作品の詳しい画面と作品ページで「▶ 紹介動画を見る」から、サイトの中で再生できる
@@ -307,6 +309,7 @@ private static bool IsValidTarget(IDamageable target)
         role: "企画・プログラム",
         description: "ワイヤーアクションを駆使してステージを攻略する3Dアクションゲーム",
         point: "シード値から床・壁・障害物を配置してステージを自動生成する仕組みを実装。同じシード値なら同じステージになり、手作業でのステージデータ作りが不要になった。",
+        github: "https://github.com/haru2401game/HOOK-SHIFT",
         learned: "Over Fish で反省した共通化を活かし、床・壁・プレイヤーを GameObject という1つの親クラスから作った。エンジンを使わずに重力や当たり判定を自分で組んだことで、ふだんエンジンが裏でしている処理の仕組みを理解できた。",
         code: {
             title: "重力と当たり判定を、1軸ずつ確かめて動かす",
@@ -436,6 +439,7 @@ void PhysicsManager::MoveY(GameObject* object, ColliderManager& colliderManager,
         role: "タイピングシステム プロジェクト統合",
         description: "制限時間内に出てきた文字をタイピングし続けて打ち切れ！",
         point: "ゲームの中心になるゲームシーンを担当。初めて Unity に触る後輩がいたため unitypackage で各シーンを統合し、1週間で大きな問題なくまとめた。",
+        github: "https://github.com/haru2401game/ConneType-Project",
         learned: "初めて後輩たちとチームを組み、リーダーを務めた。Unity に初めて触る後輩もいたので、メンバーごとにフォルダを分け、各自が作ったシーンを unitypackage で受け取って統合するやり方にしたことで、1週間で大きな問題なくまとめられた。",
         code: {
             title: "特設ページの URL を、1文字ずつ打たせる",
@@ -813,6 +817,7 @@ private void ShuffleAnswer()
         role: "企画・プログラム・スプライトデザイン",
         description: "魚たちが人間に復讐！？迫りくる魚たちを捌き地上を守る！一人の海パン小僧の物語です。",
         point: "4日で作る予定だったゲームを約2か月かけて改修し、学内コンペと企業向けプレゼンで発表して企業賞を受賞した。",
+        github: "https://github.com/haru2401game/Over-Fish",
         learned: "初めてオブジェクト指向を取り入れ、魚・罠・切り身などをクラスに分けて作った。ただ、Fish と RedFish はほぼ同じ中身を2回書いてしまったので、共通の親クラスにまとめればよかったと感じている。",
         code: {
             title: "魚の管理をマネージャーにまとめ、使い回す",

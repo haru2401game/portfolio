@@ -193,6 +193,32 @@ export const tests = [
         },
     },
     {
+        name: "ソースコードを公開している作品に「GitHub でコードを見る」ボタンが出る",
+        async run({ open, expect }) {
+            // github を書いた作品（Over Fish）：詳しい画面と作品ページにボタンが出て、リポジトリへ飛ぶ
+            const { page, errors } = await open("/#work=over-fish");
+            await page.waitForTimeout(800);
+            const viewer = await page.evaluate(() => {
+                const button = document.querySelector("dialog.work-viewer[open] [data-wv='github']");
+                return { shown: !!button && !button.hidden && button.offsetHeight > 0, href: button?.getAttribute("href") || "" };
+            });
+            expect(viewer.shown, "Over Fish の詳しい画面に「GitHub でコードを見る」ボタンが出ません");
+            expect(viewer.href === "https://github.com/haru2401game/Over-Fish", `GitHub ボタンの行き先が違います（${viewer.href || "なし"}）`);
+
+            // github を書いていない作品：ボタンは出ない（前の作品のリンクが残らない）
+            await page.keyboard.press("Escape");
+            const { page: other } = await open("/#work=potion-berserker");
+            await other.waitForTimeout(800);
+            const hidden = await other.evaluate(() => document.querySelector("dialog.work-viewer[open] [data-wv='github']")?.hidden);
+            expect(hidden === true, "GitHub を書いていない作品にも「GitHub でコードを見る」ボタンが出ています");
+
+            const { page: workPage, errors: workErrors } = await open("/works/over-fish/");
+            const href = await workPage.evaluate(() => document.querySelector(".wp-button.is-github")?.getAttribute("href") || "");
+            expect(href === "https://github.com/haru2401game/Over-Fish", `works/over-fish/ に「GitHub でコードを見る」ボタンがありません（${href || "なし"}）`);
+            expect(!errors.length && !workErrors.length, `エラーが出ました: ${errors[0] || workErrors[0]}`);
+        },
+    },
+    {
         name: "効果音 OFF のときは音が鳴らず、ON のときは鳴る",
         async run({ open, expect }) {
             const play = async (sfx) => {

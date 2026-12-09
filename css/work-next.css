@@ -144,6 +144,7 @@ html[data-look="new"] .wp-stats dd { color: var(--n-ink); }
 html[data-look="new"] .wp-button,
 html[data-look="new"] .wp-button.is-play,
 html[data-look="new"] .wp-button.is-note,
+html[data-look="new"] .wp-button.is-github,
 html[data-look="new"] .wp-button.is-portfolio {
     position: relative;
     z-index: 0;

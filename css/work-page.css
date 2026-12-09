@@ -356,6 +356,12 @@ video {
     box-shadow: 0 5px 0 var(--blue-edge);
 }
 
+/* ソースコードの GitHub（GitHub と同じ黒） */
+.wp-button.is-github {
+    background: #24292f;
+    box-shadow: 0 5px 0 #0d1117;
+}
+
 .wp-button.is-portfolio {
     border: 2px solid var(--ink);
     background: #fff;

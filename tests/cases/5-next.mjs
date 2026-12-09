@@ -327,6 +327,15 @@ export const tests = [
             const { page } = await open(`${target}#work=potion-berserker`, { init: skipBoot });
             const state = await page.evaluate(() => ({ open: document.querySelector("#viewer").open, title: document.querySelector("#viewer-title").textContent }));
             expect(state.open && state.title === "POTION BERSERKER", `#work=potion-berserker で開きません（${state.title}）`);
+            expect(await page.evaluate(() => document.querySelector("[data-v='github']").hidden), "GitHub を書いていない作品にも「GitHub でコードを見る」ボタンが出ています");
+
+            // ソースコードを公開している作品（Over Fish）は「GitHub でコードを見る」ボタンが出る
+            const { page: withCode } = await open(`${target}#work=over-fish`, { init: skipBoot });
+            const github = await withCode.evaluate(() => {
+                const button = document.querySelector("[data-v='github']");
+                return { shown: !button.hidden && button.offsetHeight > 0, href: button.getAttribute("href") };
+            });
+            expect(github.shown && github.href === "https://github.com/haru2401game/Over-Fish", `Over Fish に「GitHub でコードを見る」ボタンが出ません（${github.href}）`);
         }),
     },
     {

@@ -2057,6 +2057,11 @@ document.querySelectorAll(".mail-copy").forEach((button) => {
                         <span>noteで制作記録を読む</span>
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
+                    <a class="work-viewer-github" data-wv="github" target="_blank" rel="noopener noreferrer" hidden>
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span>GitHub でコードを見る</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
                     <button type="button" class="work-viewer-share" data-wv="share">
                         <span aria-hidden="true">🔗</span>
                         <span data-wv="share-label">この作品のリンクをコピー</span>
@@ -2270,6 +2275,14 @@ document.querySelectorAll(".mail-copy").forEach((button) => {
         const link = part("link");
         link.hidden = !source;
         if (source) link.href = source.href;
+
+        // ソースコードを公開している作品は「GitHub でコードを見る」ボタンを出す（data/works.js の github）
+        const github = part("github");
+        github.hidden = !card.dataset.github;
+        if (card.dataset.github) {
+            github.href = card.dataset.github;
+            github.dataset.title = card.dataset.title || textOf(card, "h3");
+        }
 
         stepButtons.forEach((button) => {
             button.hidden = shown.length < 2;

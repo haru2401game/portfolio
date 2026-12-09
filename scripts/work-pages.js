@@ -172,6 +172,7 @@ const fromData = (work) => {
         award: awards.get(normalizeTitle(work.title)) || "",
         play: /^https:\/\//i.test(String(work.play || "")) ? String(work.play).trim() : "",
         note: /^https:\/\//i.test(String(work.link || "")) ? String(work.link).trim() : "",
+        github: /^https:\/\/github\.com\//i.test(String(work.github || "")) ? String(work.github).trim() : "",
         preview: work.preview || "",
         localVideo: /^videos\/[\w./-]+\.mp4$/.test(String(work.video || "")) ? String(work.video) : "",
         youtube: (String(work.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] || "",
@@ -441,7 +442,7 @@ ${work.point ? `            <div class="wp-point">\n                <p class="wp
             </dl>
 
             <div class="wp-actions">
-${work.play ? `                <a class="wp-button is-play featured-play" href="${escape(work.play)}" target="_blank" rel="noopener noreferrer" data-title="${escape(work.title)}">${playLabel(work.play)}</a>\n` : ""}${work.note ? `                <a class="wp-button is-note" href="${escape(work.note)}" target="_blank" rel="noopener noreferrer">noteで制作記録を読む</a>\n` : ""}                <a class="wp-button is-portfolio" href="${portfolio}">ポートフォリオでこの作品を見る</a>
+${work.play ? `                <a class="wp-button is-play featured-play" href="${escape(work.play)}" target="_blank" rel="noopener noreferrer" data-title="${escape(work.title)}">${playLabel(work.play)}</a>\n` : ""}${work.note ? `                <a class="wp-button is-note" href="${escape(work.note)}" target="_blank" rel="noopener noreferrer">noteで制作記録を読む</a>\n` : ""}${work.github ? `                <a class="wp-button is-github" href="${escape(work.github)}" target="_blank" rel="noopener noreferrer">GitHub でコードを見る</a>\n` : ""}                <a class="wp-button is-portfolio" href="${portfolio}">ポートフォリオでこの作品を見る</a>
             </div>
         </div>
     </article>
