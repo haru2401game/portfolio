@@ -49,6 +49,7 @@ const MAIN_WORKS = [
         description: "手足（四肢）を回して闘う2D格闘ゲーム。学生チーム対抗ゲームジャムで生まれ、東京ゲームショウ2026 インディーゲームコーナーに出展しました。リードプログラマーとして、ゲームの中心になるプレイヤーシステムを担当しています。",
         award: "東京ゲームショウ2026 インディーゲームコーナー出展・IGDA日本 スカラーシップ",
         play: "https://unityroom.com/games/shishito",
+        github: "https://github.com/haru2401game/Shishito",
         main: true,
         // ここから下は代表作だけ（トップの「技術の見どころ」と同じ内容）
         movie: { src: "videos/index/Shishito.mp4", poster: "images/index/otherworks/Shishito.webp", label: "プレイ映像（15秒・音声あり）" },

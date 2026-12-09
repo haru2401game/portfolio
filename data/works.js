@@ -78,6 +78,7 @@ window.WORKS = [
         role: "企画・プログラム",
         description: "3Dゲーム制作10本制作チャレンジ 6作目「EMBERFALL」",
         point: "雑魚とボスでクラスを分け、IDamageable インターフェースでつないだ。ボスのAIは状態ごとに処理を分け、攻撃の進み具合を Animator の再生位置ではなく経過時間で計算することで、連続攻撃が一瞬で終わる不具合を解決した。",
+        github: "https://github.com/haru2401game/EMBER-FALL",
         link: "https://note.com/ha_03ru_01/n/ne182fb52c96a",
         play: "https://unityroom.com/games/emberfall",
         preview: "videos/previews/emberfall.mp4",
@@ -597,6 +598,7 @@ private void ShuffleAnswer()
         role: "企画・プログラム",
         description: "障害物を避けてハイスコアを目指せ！",
         point: "C++ と DirectXTK で、モデルを外部データに頼らずに生成。3Dオブジェクトの描画・移動・衝突判定とシーン遷移を実装し、設計の見直しに重点を置いた。",
+        github: "https://github.com/haru2401game/Cube-Runner",
         link: "https://note.com/ha_03ru_01/n/n15dd2477b00c?magazine_key=md93091202e8f",
         size: [771, 429],
         en: {
@@ -1023,6 +1025,7 @@ void FishManager::SpawnFish()
         role: "企画・プログラム",
         description: "四角い世界を主人公が駆け回る！ジャンプやワイヤーなどを駆使してゴールを目指そう。",
         point: "2Dアクションに、マウス操作のワイヤーを組み合わせて実装。参考にできるコードがない中、生成AIも使いながら、コードを理解して不具合を直した。",
+        github: "https://github.com/haru2401game/HOOKING-BOX",
         link: "https://note.com/ha_03ru_01/n/n36e279aba87e?magazine_key=md93091202e8f",
         size: [1280, 709],
         preview: "videos/previews/hooking-box.mp4",
@@ -1088,6 +1091,7 @@ void FishManager::SpawnFish()
         role: "企画・プログラム",
         description: "ランダムに出現する的を射抜け！",
         point: "C++ の関数とマウス入力を学びながら作った、最初期の作品。エラー文の読み解きには生成AIも活用した。",
+        github: "https://github.com/haru2401game/AIM-MASTER",
         link: "https://note.com/ha_03ru_01/n/n756536be75a8?magazine_key=md93091202e8f",
         size: [1280, 717],
         en: {

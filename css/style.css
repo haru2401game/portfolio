@@ -7784,9 +7784,10 @@ html[lang="en"] .work-viewer-code[open] summary::after {
     display: none;
 }
 
-/* ソースコードを公開している作品の「GitHub でコードを見る」（作品の詳しい画面）
+/* ソースコードを公開している作品の「GitHub でコードを見る」（作品の詳しい画面・Main Works のししとう）
    GitHub と同じ黒にして、「遊ぶ」（緑）・「note」（青）と見分けられるようにする */
-.work-viewer-github {
+.work-viewer-github,
+.featured-github {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -7803,12 +7804,18 @@ html[lang="en"] .work-viewer-code[open] summary::after {
     transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.work-viewer-github:hover {
+.featured-github {
+    margin-top: 0;
+}
+
+.work-viewer-github:hover,
+.featured-github:hover {
     transform: translateY(-2px);
     box-shadow: 0 7px 0 #0d1117;
 }
 
-.work-viewer-github:active {
+.work-viewer-github:active,
+.featured-github:active {
     transform: translateY(3px);
     box-shadow: 0 2px 0 #0d1117;
 }
@@ -7866,12 +7873,14 @@ html[lang="en"] .work-viewer-code[open] summary::after {
     content: "✓";
 }
 
-.featured-play {
+.featured-play,
+.featured-github {
     display: inline-flex;
 }
 
 @media (max-width: 600px) {
     .featured-play,
+    .featured-github,
     .featured-share {
         width: 100%;
     }
