@@ -58,10 +58,63 @@ const MAIN_WORKS = [
             {
                 title: "四肢を回してキャラクターを操作するプレイヤーシステム",
                 problem: "実装初期は Transform の Rotation で四肢を回していましたが、地面を押す力が足りず、画面の動きが小さく、キャラクターの動きも激しくなりませんでした。",
-                solution: "回転の仕組みを Rigidbody の AddForce で特定の方向に力を加える方式に変更。回した手足で壁や床を強く押せるようになり、画面とキャラクターの激しい動きを表現できました。",
+                solution: "回転の仕組みを Rigidbody2D の AddTorque で手足の部位に回転の力を加える方式に変更。回した手足で壁や床を強く押せるようになり、画面とキャラクターの激しい動きを表現できました。",
                 result: "手足を回すたびにキャラクターが大きく暴れる、見ていても笑える格闘ゲームになりました。ゲームジャムでは多くの方に笑ってもらえ、その後、東京ゲームショウ2026にも出展しました。",
             },
         ],
+        // コードの抜粋（Other Works の data/works.js の code と同じ形。作品ページに「CODE」として出る）
+        code: {
+            title: "入力に合わせて、手足に回転の力を加える",
+            text: "W・A・S・D の入力ごとに割り当てた体の部位を探し、キャラクターごとの回す力（Torque）に倍率をかけて、その部位の Rigidbody2D に AddTorque で回転の力を加えます。2P は回す向きを逆にし、自分の体のパーツどうしは当たらないようにしているので、手足を回した反動でキャラクター全体が大きく暴れます。",
+            file: "PlayerController.cs ／ BodyPart.cs（抜粋）",
+            snippet: `// PlayerController.cs：入力に合わせて手足を回す（抜粋）
+public void RotatePart(BodyPart.InputType input)
+{
+    if (m_characterData == null)
+        return;
+
+    if (m_bodyParts == null)
+        return;
+
+    foreach (BodyPart part in m_bodyParts)
+    {
+        if (part == null)
+            continue;
+
+        if (part.AssignedInput != input)
+            continue;
+
+        part.Rotate(m_characterData.Torque * m_powerMultiplier, !m_isPlayer1);
+    }
+}
+
+private void IgnoreSelfCollision()
+{
+    Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+
+    for (int i = 0; i < colliders.Length; i++)
+    {
+        for (int j = i + 1; j < colliders.Length; j++)
+        {
+            Physics2D.IgnoreCollision(colliders[i], colliders[j]);
+        }
+    }
+}
+
+// BodyPart.cs：手足の部位に回転の力を加える（抜粋）
+public void Rotate(float torque, bool reverse)
+{
+    float finalTorque = (reverse ? 1 : -1) * torque * m_torqueMultiplier;
+
+    foreach (Rigidbody2D rb in m_rigidbodies)
+    {
+        if (rb == null)
+            continue;
+
+        rb.AddTorque(finalTorque, ForceMode2D.Force);
+    }
+}`,
+        },
         teamDetail: "5人（プログラマー3・プランナー1・デザイナー1）※初期メンバー",
         implemented: ["プレイヤーシステム", "ロゴシーン", "タイトルシーン", "モードセレクト", "キャラクター選択", "リザルト", "プロジェクト統合"],
         workflow: ["メンバーごとにブランチを作成", "1つのタスクが完了した段階で main ブランチへコミット", "適宜プロジェクトを統合"],

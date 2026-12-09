@@ -142,7 +142,7 @@
                 <h3><span>POINT 01</span>四肢を回してキャラクターを操作するプレイヤーシステム</h3>
                 <div class="wp-psr">
                     <div><b>課題</b><p>実装初期は Transform の Rotation で四肢を回していましたが、地面を押す力が足りず、画面の動きが小さく、キャラクターの動きも激しくなりませんでした。</p></div>
-                    <div><b>解決</b><p>回転の仕組みを Rigidbody の AddForce で特定の方向に力を加える方式に変更。回した手足で壁や床を強く押せるようになり、画面とキャラクターの激しい動きを表現できました。</p></div>
+                    <div><b>解決</b><p>回転の仕組みを Rigidbody2D の AddTorque で手足の部位に回転の力を加える方式に変更。回した手足で壁や床を強く押せるようになり、画面とキャラクターの激しい動きを表現できました。</p></div>
                     <div><b>結果</b><p>手足を回すたびにキャラクターが大きく暴れる、見ていても笑える格闘ゲームになりました。ゲームジャムでは多くの方に笑ってもらえ、その後、東京ゲームショウ2026にも出展しました。</p></div>
                 </div>
             </article>
@@ -166,6 +166,60 @@
     <section class="wp-section wp-shots" aria-labelledby="shots-title">
         <h2 class="wp-h2" id="shots-title"><span>SCREENSHOTS</span>ゲーム画面</h2>
         <ul class="wp-shot-list"><li><a href="../../images/works/shishito/shot-1.webp" target="_blank" rel="noopener"><img src="../../images/works/shishito/shot-1.webp" alt="ししとうのゲーム画面 1" loading="lazy"></a></li><li><a href="../../images/works/shishito/shot-2.webp" target="_blank" rel="noopener"><img src="../../images/works/shishito/shot-2.webp" alt="ししとうのゲーム画面 2" loading="lazy"></a></li><li><a href="../../images/works/shishito/shot-3.webp" target="_blank" rel="noopener"><img src="../../images/works/shishito/shot-3.webp" alt="ししとうのゲーム画面 3" loading="lazy"></a></li></ul>
+    </section>
+
+    <section class="wp-section wp-code" aria-labelledby="code-title">
+        <h2 class="wp-h2" id="code-title"><span>CODE</span>コードの抜粋</h2>
+        <h3 class="wp-code-title">入力に合わせて、手足に回転の力を加える</h3>
+        <p>W・A・S・D の入力ごとに割り当てた体の部位を探し、キャラクターごとの回す力（Torque）に倍率をかけて、その部位の Rigidbody2D に AddTorque で回転の力を加えます。2P は回す向きを逆にし、自分の体のパーツどうしは当たらないようにしているので、手足を回した反動でキャラクター全体が大きく暴れます。</p>
+        <p class="wp-code-file">PlayerController.cs ／ BodyPart.cs（抜粋）</p>
+        <pre><code>// PlayerController.cs：入力に合わせて手足を回す（抜粋）
+public void RotatePart(BodyPart.InputType input)
+{
+    if (m_characterData == null)
+        return;
+
+    if (m_bodyParts == null)
+        return;
+
+    foreach (BodyPart part in m_bodyParts)
+    {
+        if (part == null)
+            continue;
+
+        if (part.AssignedInput != input)
+            continue;
+
+        part.Rotate(m_characterData.Torque * m_powerMultiplier, !m_isPlayer1);
+    }
+}
+
+private void IgnoreSelfCollision()
+{
+    Collider2D[] colliders = GetComponentsInChildren&lt;Collider2D&gt;();
+
+    for (int i = 0; i &lt; colliders.Length; i++)
+    {
+        for (int j = i + 1; j &lt; colliders.Length; j++)
+        {
+            Physics2D.IgnoreCollision(colliders[i], colliders[j]);
+        }
+    }
+}
+
+// BodyPart.cs：手足の部位に回転の力を加える（抜粋）
+public void Rotate(float torque, bool reverse)
+{
+    float finalTorque = (reverse ? 1 : -1) * torque * m_torqueMultiplier;
+
+    foreach (Rigidbody2D rb in m_rigidbodies)
+    {
+        if (rb == null)
+            continue;
+
+        rb.AddTorque(finalTorque, ForceMode2D.Force);
+    }
+}</code></pre>
     </section>
     <nav class="wp-pager" aria-label="ほかの作品">
         <a class="is-prev" href="../aim-master/"><small>← 前の作品</small><b>AIM MASTER</b></a>

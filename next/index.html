@@ -67,7 +67,7 @@ content="ゲームプログラマー志望（2028年卒）長屋晴太のポー�
             "url": "https://haru2401game.github.io/portfolio/",
             "name": "長屋晴太｜ゲームプログラマー志望のポートフォリオ",
             "inLanguage": "ja",
-            "dateModified": "2026-12-09T13:55:39+09:00",
+            "dateModified": "2026-12-09T14:19:58+09:00",
             "isPartOf": { "@id": "https://haru2401game.github.io/portfolio/#website" },
             "mainEntity": { "@id": "https://haru2401game.github.io/portfolio/#person" },
             "primaryImageOfPage": "https://haru2401game.github.io/portfolio/images/ogp-next.png"
@@ -331,7 +331,7 @@ content="ゲームプログラマー志望（2028年卒）長屋晴太のポー�
                     <p class="hl-title"><b class="hl-no">Point 01</b>四肢を回してキャラクターを操作するプレイヤーシステム</p>
                     <ol class="steps">
                         <li><b>課題</b><p>実装初期は Transform の Rotation で四肢を回していましたが、地面を押す力が足りず、画面の動きが小さく、キャラクターの動きも激しくなりませんでした。</p></li>
-                        <li><b>解決</b><p>回転の仕組みを Rigidbody の AddForce で特定の方向に力を加える方式に変更。回した手足で壁や床を強く押せるようになり、画面とキャラクターの激しい動きを表現できました。</p></li>
+                        <li><b>解決</b><p>回転の仕組みを Rigidbody2D の AddTorque で手足の部位に回転の力を加える方式に変更。回した手足で壁や床を強く押せるようになり、画面とキャラクターの激しい動きを表現できました。</p></li>
                         <li class="is-result"><b>結果</b><p>手足を回すたびにキャラクターが大きく暴れる、見ていても笑える格闘ゲームになりました。ゲームジャムでは多くの方に笑ってもらえ、その後、東京ゲームショウ2026にも出展しました。</p></li>
                     </ol>
                 </div>
@@ -758,7 +758,7 @@ content="ゲームプログラマー志望（2028年卒）長屋晴太のポー�
 <script src="../js/notice.js?v=54797087"></script>
 <script src="js/next.js?v=f750703a"></script>
 <script src="../js/analytics.js?v=531e8bf2"></script>
-<script src="../js/i18n.js?v=6a9569d5"></script>
+<script src="../js/i18n.js?v=63d13dd5"></script>
 <script src="../js/gamepad.js?v=365db478"></script>
 <script src="js/motion.js?v=8ee9c4d7"></script>
 </body>
