@@ -307,6 +307,87 @@ private static bool IsValidTarget(IDamageable target)
         role: "企画・プログラム",
         description: "ワイヤーアクションを駆使してステージを攻略する3Dアクションゲーム",
         point: "シード値から床・壁・障害物を配置してステージを自動生成する仕組みを実装。同じシード値なら同じステージになり、手作業でのステージデータ作りが不要になった。",
+        learned: "Over Fish で反省した共通化を活かし、床・壁・プレイヤーを GameObject という1つの親クラスから作った。エンジンを使わずに重力や当たり判定を自分で組んだことで、ふだんエンジンが裏でしている処理の仕組みを理解できた。",
+        code: {
+            title: "重力と当たり判定を、1軸ずつ確かめて動かす",
+            text: "PhysicsManager は、重力をかけたあと、動いた先でぶつかるかを X・Z・Y の1軸ずつ確かめてから位置を進めます。壁に当たった軸だけが止まるので、壁に沿って滑るように動けます。Y 軸でぶつかったら縦の速度を 0 にして着地とし、着地した瞬間だけ OnGroundCollision を呼んでいます。",
+            file: "PhysicsManager.cpp（抜粋）",
+            snippet: `// PhysicsManager.cpp：重力と当たり判定（抜粋）
+void PhysicsManager::Update(ObjectManager& objectManager, ColliderManager& colliderManager, float deltaTime)
+{
+    for (auto& obj : objectManager.GetObjects())
+    {
+        GameObject* object = obj.get();
+        RigidBody& body = object->GetRigidBody();
+
+        if (body.IsStatic())
+        {
+            continue;
+        }
+
+        UpdateGravity(body, deltaTime);
+        UpdateMovement(object, colliderManager, deltaTime);
+    }
+}
+
+void PhysicsManager::UpdateMovement(GameObject* object, ColliderManager& colliderManager, float deltaTime)
+{
+    Vector3 current = object->GetPosition();
+    Vector3 next = object->GetNextPosition(deltaTime);
+    next += object->GetRigidBody().GetVelocity() * deltaTime;
+
+    MoveX(object, colliderManager, current, next);
+    MoveZ(object, colliderManager, current, next);
+    MoveY(object, colliderManager, current, next);
+
+    object->MoveTo(current);
+}
+
+void PhysicsManager::MoveX(GameObject* object, ColliderManager& colliderManager, Vector3& current, const Vector3& next)
+{
+    Collider col = object->GetCollider();
+    Vector3 test = current;
+    test.x = next.x;
+    col.SetCenter(test);
+
+    if (!colliderManager.CheckCollision(col))
+    {
+        current.x = next.x;
+    }
+}
+
+// …（省略：MoveZ も同じ形）
+
+void PhysicsManager::MoveY(GameObject* object, ColliderManager& colliderManager, Vector3& current, const Vector3& next)
+{
+    Collider col = object->GetCollider();
+    Vector3 test = current;
+    test.y = next.y;
+    col.SetCenter(test);
+
+    RigidBody& body = object->GetRigidBody();
+
+    if (!colliderManager.CheckCollision(col))
+    {
+        current.y = next.y;
+        body.SetGround(false);
+    }
+    else
+    {
+        bool wasGround = body.IsGround();
+
+        Vector3 velocity = body.GetVelocity();
+        velocity.y = 0.0f;
+        body.SetVelocity(velocity);
+        body.SetGround(true);
+
+        if (!wasGround)
+        {
+            object->OnGroundCollision(current.y);
+        }
+    }
+}`,
+        },
         link: "https://note.com/ha_03ru_01/n/nc707a412117b?magazine_key=md93091202e8f",
         size: [1280, 659],
         preview: "videos/previews/hook-shift.mp4",
@@ -316,6 +397,8 @@ private static bool IsValidTarget(IDamageable target)
             role: "Design & programming",
             description: "A 3D action game where you clear stages with grappling-hook moves",
             point: "Implemented seed-based stage generation that places floors, walls and obstacles. The same seed always gives the same stage, so stage data no longer has to be built by hand.",
+            codeTitle: "Moving one axis at a time with gravity and collision",
+            codeText: "After applying gravity, PhysicsManager checks whether the object would hit something on the X, Z and Y axes one at a time before moving it. Only the axis that hits a wall stops, so objects slide along walls. A hit on the Y axis zeroes the vertical speed and counts as landing, and OnGroundCollision is called only at the moment of landing.",
         },
     },
     {

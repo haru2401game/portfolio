@@ -916,6 +916,7 @@ window.I18N_EN = {
         "撃て、走れ、生き残れ。": "Shoot. Run. Survive.",
         "初めてリーダーではなく1メンバーとして参加し、不満をためずに、譲れないことは早めに本音で話し合う大切さを実感した。": "This was my first time joining as a team member rather than the leader. I learned how important it is not to let frustrations build up, and to talk honestly and early about the things I can't compromise on.",
         "初めてオブジェクト指向を取り入れ、魚・罠・切り身などをクラスに分けて作った。ただ、Fish と RedFish はほぼ同じ中身を2回書いてしまったので、共通の親クラスにまとめればよかったと感じている。": "This was the first game where I used object-oriented design, splitting the fish, traps and fish fillets into their own classes. But Fish and RedFish ended up as two near-identical copies, and I now see I should have pulled them into a common base class.",
+        "Over Fish で反省した共通化を活かし、床・壁・プレイヤーを GameObject という1つの親クラスから作った。エンジンを使わずに重力や当たり判定を自分で組んだことで、ふだんエンジンが裏でしている処理の仕組みを理解できた。": "Building on the lesson from Over Fish about sharing code, I made the floors, walls and player all derive from a single GameObject base class. Writing gravity and collision myself without an engine taught me how the work an engine normally does behind the scenes actually works.",
     },
     "patterns": [
         [

@@ -135,6 +135,93 @@
         <h2 class="wp-h2" id="shots-title"><span>SCREENSHOTS</span>ゲーム画面</h2>
         <ul class="wp-shot-list"><li><a href="../../images/works/hook-shift/shot-1.webp" target="_blank" rel="noopener"><img src="../../images/works/hook-shift/shot-1.webp" alt="HOOK SHIFTのゲーム画面 1" loading="lazy"></a></li><li><a href="../../images/works/hook-shift/shot-2.webp" target="_blank" rel="noopener"><img src="../../images/works/hook-shift/shot-2.webp" alt="HOOK SHIFTのゲーム画面 2" loading="lazy"></a></li><li><a href="../../images/works/hook-shift/shot-3.webp" target="_blank" rel="noopener"><img src="../../images/works/hook-shift/shot-3.webp" alt="HOOK SHIFTのゲーム画面 3" loading="lazy"></a></li></ul>
     </section>
+
+    <section class="wp-section wp-code" aria-labelledby="code-title">
+        <h2 class="wp-h2" id="code-title"><span>CODE</span>コードの抜粋</h2>
+        <h3 class="wp-code-title">重力と当たり判定を、1軸ずつ確かめて動かす</h3>
+        <p>PhysicsManager は、重力をかけたあと、動いた先でぶつかるかを X・Z・Y の1軸ずつ確かめてから位置を進めます。壁に当たった軸だけが止まるので、壁に沿って滑るように動けます。Y 軸でぶつかったら縦の速度を 0 にして着地とし、着地した瞬間だけ OnGroundCollision を呼んでいます。</p>
+        <p class="wp-code-file">PhysicsManager.cpp（抜粋）</p>
+        <pre><code>// PhysicsManager.cpp：重力と当たり判定（抜粋）
+void PhysicsManager::Update(ObjectManager&amp; objectManager, ColliderManager&amp; colliderManager, float deltaTime)
+{
+    for (auto&amp; obj : objectManager.GetObjects())
+    {
+        GameObject* object = obj.get();
+        RigidBody&amp; body = object-&gt;GetRigidBody();
+
+        if (body.IsStatic())
+        {
+            continue;
+        }
+
+        UpdateGravity(body, deltaTime);
+        UpdateMovement(object, colliderManager, deltaTime);
+    }
+}
+
+void PhysicsManager::UpdateMovement(GameObject* object, ColliderManager&amp; colliderManager, float deltaTime)
+{
+    Vector3 current = object-&gt;GetPosition();
+    Vector3 next = object-&gt;GetNextPosition(deltaTime);
+    next += object-&gt;GetRigidBody().GetVelocity() * deltaTime;
+
+    MoveX(object, colliderManager, current, next);
+    MoveZ(object, colliderManager, current, next);
+    MoveY(object, colliderManager, current, next);
+
+    object-&gt;MoveTo(current);
+}
+
+void PhysicsManager::MoveX(GameObject* object, ColliderManager&amp; colliderManager, Vector3&amp; current, const Vector3&amp; next)
+{
+    Collider col = object-&gt;GetCollider();
+    Vector3 test = current;
+    test.x = next.x;
+    col.SetCenter(test);
+
+    if (!colliderManager.CheckCollision(col))
+    {
+        current.x = next.x;
+    }
+}
+
+// …（省略：MoveZ も同じ形）
+
+void PhysicsManager::MoveY(GameObject* object, ColliderManager&amp; colliderManager, Vector3&amp; current, const Vector3&amp; next)
+{
+    Collider col = object-&gt;GetCollider();
+    Vector3 test = current;
+    test.y = next.y;
+    col.SetCenter(test);
+
+    RigidBody&amp; body = object-&gt;GetRigidBody();
+
+    if (!colliderManager.CheckCollision(col))
+    {
+        current.y = next.y;
+        body.SetGround(false);
+    }
+    else
+    {
+        bool wasGround = body.IsGround();
+
+        Vector3 velocity = body.GetVelocity();
+        velocity.y = 0.0f;
+        body.SetVelocity(velocity);
+        body.SetGround(true);
+
+        if (!wasGround)
+        {
+            object-&gt;OnGroundCollision(current.y);
+        }
+    }
+}</code></pre>
+    </section>
+
+    <section class="wp-section wp-learned" aria-labelledby="learned-title">
+        <h2 class="wp-h2" id="learned-title"><span>LEARNED</span>この作品で学んだこと</h2>
+        <p>Over Fish で反省した共通化を活かし、床・壁・プレイヤーを GameObject という1つの親クラスから作った。エンジンを使わずに重力や当たり判定を自分で組んだことで、ふだんエンジンが裏でしている処理の仕組みを理解できた。</p>
+    </section>
     <nav class="wp-pager" aria-label="ほかの作品">
         <a class="is-prev" href="../snow-pakupaku/"><small>← 前の作品</small><b>スノーぱくぱく</b></a>
         <a class="is-next" href="../just-a-villager-but-ill-beat-the-demon-king/"><small>次の作品 →</small><b>ただの村人ですが、魔王倒します。</b></a>
