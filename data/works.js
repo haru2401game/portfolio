@@ -436,6 +436,74 @@ void PhysicsManager::MoveY(GameObject* object, ColliderManager& colliderManager,
         role: "タイピングシステム プロジェクト統合",
         description: "制限時間内に出てきた文字をタイピングし続けて打ち切れ！",
         point: "ゲームの中心になるゲームシーンを担当。初めて Unity に触る後輩がいたため unitypackage で各シーンを統合し、1週間で大きな問題なくまとめた。",
+        learned: "初めて後輩たちとチームを組み、リーダーを務めた。Unity に初めて触る後輩もいたので、メンバーごとにフォルダを分け、各自が作ったシーンを unitypackage で受け取って統合するやり方にしたことで、1週間で大きな問題なくまとめられた。",
+        code: {
+            title: "特設ページの URL を、1文字ずつ打たせる",
+            text: "答えは、クリアした人だけが入れる特設ページの URL です。その文字を並べ替えて出題し、ゲームの状態がプレイ中のときだけ入力を受け付けます。正しい文字なら次へ進み、違えば効果音と画面の点滅で知らせ、最後まで打つとクリアの状態に切り替えます。",
+            file: "TypingManager.cs（抜粋）",
+            snippet: `// TypingManager.cs：タイピングの判定（抜粋）
+private void Start()
+{
+    answerWord = answerWord.ToLower();
+    answerChars = answerWord.ToCharArray();
+
+    ShuffleAnswer();
+
+    currentIndex = 0;
+    // …（省略：表示の準備）
+}
+
+private void Update()
+{
+    // …（省略：今の文字の拡大縮小・ミスの点滅）
+
+    if (StateManager.Instance.State != StateManager.GameState.Playing)
+        return;
+
+    if (currentIndex >= answerChars.Length)
+        return;
+
+    if (Input.inputString.Length > 0)
+    {
+        char inputChar = char.ToLower(Input.inputString[0]);
+
+        if (inputChar == answerChars[currentIndex])
+        {
+            audioSource.PlayOneShot(successSE);
+
+            currentIndex++;
+            UpdateDisplay();
+
+            if (currentIndex >= answerChars.Length)
+            {
+                progressText.text =
+                    "CONNECTION\\nESTABLISHED";
+
+                StateManager.Instance.ChangeState(StateManager.GameState.GameClear);
+            }
+        }
+        else
+        {
+            audioSource.PlayOneShot(missSE);
+
+            flashAlpha = 0.3f;
+            // …（省略：画面を赤く点滅させる）
+        }
+    }
+}
+
+private void ShuffleAnswer()
+{
+    for (int i = 0; i < answerChars.Length; i++)
+    {
+        int randomIndex = Random.Range(i, answerChars.Length);
+
+        char temp = answerChars[i];
+        answerChars[i] = answerChars[randomIndex];
+        answerChars[randomIndex] = temp;
+    }
+}`,
+        },
         link: "https://note.com/ha_03ru_01/n/n47b5ed59d663?magazine_key=md93091202e8f",
         play: "https://unityroom.com/games/connetype",
         preview: "videos/previews/connetype.mp4",
@@ -445,6 +513,8 @@ void PhysicsManager::MoveY(GameObject* object, ColliderManager& colliderManager,
             role: "Typing system, project integration",
             description: "Keep typing every word that appears before time runs out!",
             point: "I built the core game scene. Because a teammate was new to Unity, we merged each scene with unitypackages and finished in one week without major issues.",
+            codeTitle: "Typing out the secret page's URL, one character at a time",
+            codeText: "The answer is the URL of a secret page that only players who clear the game can visit. Its characters are shuffled and shown one by one, and input is accepted only while the game is in the Playing state. A correct key moves on to the next character, a wrong one plays a sound and flashes the screen, and typing the last character switches the game to the clear state.",
         },
     },
     {

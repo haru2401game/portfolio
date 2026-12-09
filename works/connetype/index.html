@@ -138,6 +138,80 @@
         <h2 class="wp-h2" id="shots-title"><span>SCREENSHOTS</span>ゲーム画面</h2>
         <ul class="wp-shot-list"><li><a href="../../images/works/connetype/shot-1.webp" target="_blank" rel="noopener"><img src="../../images/works/connetype/shot-1.webp" alt="ConneTypeのゲーム画面 1" loading="lazy"></a></li><li><a href="../../images/works/connetype/shot-2.webp" target="_blank" rel="noopener"><img src="../../images/works/connetype/shot-2.webp" alt="ConneTypeのゲーム画面 2" loading="lazy"></a></li><li><a href="../../images/works/connetype/shot-3.webp" target="_blank" rel="noopener"><img src="../../images/works/connetype/shot-3.webp" alt="ConneTypeのゲーム画面 3" loading="lazy"></a></li></ul>
     </section>
+
+    <section class="wp-section wp-code" aria-labelledby="code-title">
+        <h2 class="wp-h2" id="code-title"><span>CODE</span>コードの抜粋</h2>
+        <h3 class="wp-code-title">特設ページの URL を、1文字ずつ打たせる</h3>
+        <p>答えは、クリアした人だけが入れる特設ページの URL です。その文字を並べ替えて出題し、ゲームの状態がプレイ中のときだけ入力を受け付けます。正しい文字なら次へ進み、違えば効果音と画面の点滅で知らせ、最後まで打つとクリアの状態に切り替えます。</p>
+        <p class="wp-code-file">TypingManager.cs（抜粋）</p>
+        <pre><code>// TypingManager.cs：タイピングの判定（抜粋）
+private void Start()
+{
+    answerWord = answerWord.ToLower();
+    answerChars = answerWord.ToCharArray();
+
+    ShuffleAnswer();
+
+    currentIndex = 0;
+    // …（省略：表示の準備）
+}
+
+private void Update()
+{
+    // …（省略：今の文字の拡大縮小・ミスの点滅）
+
+    if (StateManager.Instance.State != StateManager.GameState.Playing)
+        return;
+
+    if (currentIndex &gt;= answerChars.Length)
+        return;
+
+    if (Input.inputString.Length &gt; 0)
+    {
+        char inputChar = char.ToLower(Input.inputString[0]);
+
+        if (inputChar == answerChars[currentIndex])
+        {
+            audioSource.PlayOneShot(successSE);
+
+            currentIndex++;
+            UpdateDisplay();
+
+            if (currentIndex &gt;= answerChars.Length)
+            {
+                progressText.text =
+                    &quot;CONNECTION\nESTABLISHED&quot;;
+
+                StateManager.Instance.ChangeState(StateManager.GameState.GameClear);
+            }
+        }
+        else
+        {
+            audioSource.PlayOneShot(missSE);
+
+            flashAlpha = 0.3f;
+            // …（省略：画面を赤く点滅させる）
+        }
+    }
+}
+
+private void ShuffleAnswer()
+{
+    for (int i = 0; i &lt; answerChars.Length; i++)
+    {
+        int randomIndex = Random.Range(i, answerChars.Length);
+
+        char temp = answerChars[i];
+        answerChars[i] = answerChars[randomIndex];
+        answerChars[randomIndex] = temp;
+    }
+}</code></pre>
+    </section>
+
+    <section class="wp-section wp-learned" aria-labelledby="learned-title">
+        <h2 class="wp-h2" id="learned-title"><span>LEARNED</span>この作品で学んだこと</h2>
+        <p>初めて後輩たちとチームを組み、リーダーを務めた。Unity に初めて触る後輩もいたので、メンバーごとにフォルダを分け、各自が作ったシーンを unitypackage で受け取って統合するやり方にしたことで、1週間で大きな問題なくまとめられた。</p>
+    </section>
     <nav class="wp-pager" aria-label="ほかの作品">
         <a class="is-prev" href="../just-a-villager-but-ill-beat-the-demon-king/"><small>← 前の作品</small><b>ただの村人ですが、魔王倒します。</b></a>
         <a class="is-next" href="../null/"><small>次の作品 →</small><b>NULL</b></a>
