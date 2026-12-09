@@ -745,6 +745,7 @@ private void ShuffleAnswer()
         role: "企画・プログラム・スプライトデザイン",
         description: "連打で敵を倒せ！稼いだGoldでステータスやその他諸々を強化しよう！",
         point: "初めて unityroom のランキング機能を実装した作品。企画・プログラム・スプライトを1人で担当した。",
+        learned: "ゲームが完成していなくても公開して遊んでもらい、もらった意見をもとに改善していくことの大切さを学んだ。",
         link: "https://note.com/ha_03ru_01/n/neaa4a2950aa8?magazine_key=md93091202e8f",
         play: "https://unityroom.com/games/clickhero",
         size: [898, 506],

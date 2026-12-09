@@ -918,6 +918,7 @@ window.I18N_EN = {
         "初めてオブジェクト指向を取り入れ、魚・罠・切り身などをクラスに分けて作った。ただ、Fish と RedFish はほぼ同じ中身を2回書いてしまったので、共通の親クラスにまとめればよかったと感じている。": "This was the first game where I used object-oriented design, splitting the fish, traps and fish fillets into their own classes. But Fish and RedFish ended up as two near-identical copies, and I now see I should have pulled them into a common base class.",
         "Over Fish で反省した共通化を活かし、床・壁・プレイヤーを GameObject という1つの親クラスから作った。エンジンを使わずに重力や当たり判定を自分で組んだことで、ふだんエンジンが裏でしている処理の仕組みを理解できた。": "Building on the lesson from Over Fish about sharing code, I made the floors, walls and player all derive from a single GameObject base class. Writing gravity and collision myself without an engine taught me how the work an engine normally does behind the scenes actually works.",
         "初めて後輩たちとチームを組み、リーダーを務めた。Unity に初めて触る後輩もいたので、メンバーごとにフォルダを分け、各自が作ったシーンを unitypackage で受け取って統合するやり方にしたことで、1週間で大きな問題なくまとめられた。": "This was my first time teaming up with younger students, and I served as the leader. Some of them were touching Unity for the first time, so I gave each member their own folder and had everyone hand over their scenes as unitypackages for me to merge, which let us finish in one week without major problems.",
+        "ゲームが完成していなくても公開して遊んでもらい、もらった意見をもとに改善していくことの大切さを学んだ。": "I learned how valuable it is to release a game for people to play even before it's finished, then keep improving it based on their feedback.",
     },
     "patterns": [
         [
