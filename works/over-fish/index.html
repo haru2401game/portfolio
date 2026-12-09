@@ -136,6 +136,58 @@
         <h2 class="wp-h2" id="shots-title"><span>SCREENSHOTS</span>ゲーム画面</h2>
         <ul class="wp-shot-list"><li><a href="../../images/works/over-fish/shot-1.webp" target="_blank" rel="noopener"><img src="../../images/works/over-fish/shot-1.webp" alt="Over Fishのゲーム画面 1" loading="lazy"></a></li><li><a href="../../images/works/over-fish/shot-2.webp" target="_blank" rel="noopener"><img src="../../images/works/over-fish/shot-2.webp" alt="Over Fishのゲーム画面 2" loading="lazy"></a></li><li><a href="../../images/works/over-fish/shot-3.webp" target="_blank" rel="noopener"><img src="../../images/works/over-fish/shot-3.webp" alt="Over Fishのゲーム画面 3" loading="lazy"></a></li></ul>
     </section>
+
+    <section class="wp-section wp-code" aria-labelledby="code-title">
+        <h2 class="wp-h2" id="code-title"><span>CODE</span>コードの抜粋</h2>
+        <h3 class="wp-code-title">魚の管理をマネージャーにまとめ、使い回す</h3>
+        <p>FishManager がゲームの開始時に魚を必要な数だけまとめて作り、画像と効果音も1回だけ読み込んで、それぞれの魚に渡します。魚を出すときは新しく作らず、使われていない魚を探して出現させ直すので、プレイ中にメモリの確保と解放をくり返しません。魚の側は自分の動きと演出だけを受け持ち、倒した数の集計や切り身の出現はマネージャーに任せています。</p>
+        <p class="wp-code-file">FishManager.cpp（抜粋）</p>
+        <pre><code>// FishManager.cpp：魚をまとめて管理するクラス（抜粋）
+void FishManager::Initialize(int FishCount, Player* pPlayer, EventManager* pEventManager)
+{
+    // …（省略：魚の画像・効果音は、ここで1回だけ読み込む）
+
+    // 管理する魚の数
+    m_FishCount = FishCount;
+    m_RedFishCount = FishCount;
+
+    // メモリ解放と再確保
+    if (m_pFish) delete[] m_pFish;
+    if (m_pRedFish) delete[] m_pRedFish;
+    // …（省略）
+
+    m_pFish = new Fish[FishCount];
+    m_pRedFish = new RedFish[FishCount];
+
+    // プレイヤーポインタ・画像・効果音を登録
+    for (int i = 0; i &lt; m_FishCount; i++)
+    {
+        m_pFish[i].SetPlayer(m_pPlayer);
+        m_pFish[i].SetImage(m_ghFishImages);
+        m_pFish[i].SetHitSound(m_seHit);
+    }
+    // …（省略：赤魚・罠・切り身も同じように登録）
+}
+
+// 魚を出現させる：使われていない魚を探して、出現させ直す
+void FishManager::SpawnFish()
+{
+    for (int i = 0; i &lt; m_FishCount; i++)
+    {
+        if (!m_pFish[i].IsActive())
+        {
+            m_pFish[i].SetManager(this);
+            m_pFish[i].Spawn();
+            return;
+        }
+    }
+}</code></pre>
+    </section>
+
+    <section class="wp-section wp-learned" aria-labelledby="learned-title">
+        <h2 class="wp-h2" id="learned-title"><span>LEARNED</span>この作品で学んだこと</h2>
+        <p>初めてオブジェクト指向を取り入れ、魚・罠・切り身などをクラスに分けて作った。ただ、Fish と RedFish はほぼ同じ中身を2回書いてしまったので、共通の親クラスにまとめればよかったと感じている。</p>
+    </section>
     <nav class="wp-pager" aria-label="ほかの作品">
         <a class="is-prev" href="../pensand-puzzle/"><small>← 前の作品</small><b>ぺんさんどパズル</b></a>
         <a class="is-next" href="../aqua-leap/"><small>次の作品 →</small><b>Aqua Leap</b></a>

@@ -659,6 +659,52 @@ private static bool IsValidTarget(IDamageable target)
         role: "企画・プログラム・スプライトデザイン",
         description: "魚たちが人間に復讐！？迫りくる魚たちを捌き地上を守る！一人の海パン小僧の物語です。",
         point: "4日で作る予定だったゲームを約2か月かけて改修し、学内コンペと企業向けプレゼンで発表して企業賞を受賞した。",
+        learned: "初めてオブジェクト指向を取り入れ、魚・罠・切り身などをクラスに分けて作った。ただ、Fish と RedFish はほぼ同じ中身を2回書いてしまったので、共通の親クラスにまとめればよかったと感じている。",
+        code: {
+            title: "魚の管理をマネージャーにまとめ、使い回す",
+            text: "FishManager がゲームの開始時に魚を必要な数だけまとめて作り、画像と効果音も1回だけ読み込んで、それぞれの魚に渡します。魚を出すときは新しく作らず、使われていない魚を探して出現させ直すので、プレイ中にメモリの確保と解放をくり返しません。魚の側は自分の動きと演出だけを受け持ち、倒した数の集計や切り身の出現はマネージャーに任せています。",
+            file: "FishManager.cpp（抜粋）",
+            snippet: `// FishManager.cpp：魚をまとめて管理するクラス（抜粋）
+void FishManager::Initialize(int FishCount, Player* pPlayer, EventManager* pEventManager)
+{
+    // …（省略：魚の画像・効果音は、ここで1回だけ読み込む）
+
+    // 管理する魚の数
+    m_FishCount = FishCount;
+    m_RedFishCount = FishCount;
+
+    // メモリ解放と再確保
+    if (m_pFish) delete[] m_pFish;
+    if (m_pRedFish) delete[] m_pRedFish;
+    // …（省略）
+
+    m_pFish = new Fish[FishCount];
+    m_pRedFish = new RedFish[FishCount];
+
+    // プレイヤーポインタ・画像・効果音を登録
+    for (int i = 0; i < m_FishCount; i++)
+    {
+        m_pFish[i].SetPlayer(m_pPlayer);
+        m_pFish[i].SetImage(m_ghFishImages);
+        m_pFish[i].SetHitSound(m_seHit);
+    }
+    // …（省略：赤魚・罠・切り身も同じように登録）
+}
+
+// 魚を出現させる：使われていない魚を探して、出現させ直す
+void FishManager::SpawnFish()
+{
+    for (int i = 0; i < m_FishCount; i++)
+    {
+        if (!m_pFish[i].IsActive())
+        {
+            m_pFish[i].SetManager(this);
+            m_pFish[i].Spawn();
+            return;
+        }
+    }
+}`,
+        },
         link: "https://note.com/ha_03ru_01/n/n747c82964bb2?magazine_key=md93091202e8f",
         size: [899, 501],
         preview: "videos/previews/over-fish.mp4",
@@ -668,6 +714,8 @@ private static bool IsValidTarget(IDamageable target)
             role: "Design, programming & sprite art",
             description: "The fish are taking revenge on humans!? Fillet the oncoming fish and defend the land — the story of one boy in swim trunks.",
             point: "A game planned as a 4-day project that I kept improving for about 2 months, then presented at a school competition and to companies, winning a company award.",
+            codeTitle: "One manager owns the fish and reuses them",
+            codeText: "At the start of the game, FishManager creates all the fish it needs at once, loads their images and sound effect a single time, and hands them to each fish. Spawning a fish never creates a new one: it finds a fish that isn't in use and brings it back, so memory isn't allocated and freed over and over during play. Each fish only handles its own movement and effects, and leaves counting defeated enemies and dropping fish fillets to the manager.",
         },
     },
     {

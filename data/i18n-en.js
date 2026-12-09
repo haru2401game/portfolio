@@ -914,7 +914,8 @@ window.I18N_EN = {
         "3Dアクションシューティング・FPS": "3D action shooter / FPS",
         "タイトル・リザルトシーン ポーズ画面・設定画面": "Title & result scenes, pause & settings screens",
         "撃て、走れ、生き残れ。": "Shoot. Run. Survive.",
-        "初めてリーダーではなく1メンバーとして参加し、不満をためずに、譲れないことは早めに本音で話し合う大切さを実感した。": "This was my first time joining as a team member rather than the leader. I learned how important it is not to let frustrations build up, and to talk honestly and early about the things I can't compromise on."
+        "初めてリーダーではなく1メンバーとして参加し、不満をためずに、譲れないことは早めに本音で話し合う大切さを実感した。": "This was my first time joining as a team member rather than the leader. I learned how important it is not to let frustrations build up, and to talk honestly and early about the things I can't compromise on.",
+        "初めてオブジェクト指向を取り入れ、魚・罠・切り身などをクラスに分けて作った。ただ、Fish と RedFish はほぼ同じ中身を2回書いてしまったので、共通の親クラスにまとめればよかったと感じている。": "This was the first game where I used object-oriented design, splitting the fish, traps and fish fillets into their own classes. But Fish and RedFish ended up as two near-identical copies, and I now see I should have pulled them into a common base class.",
     },
     "patterns": [
         [
