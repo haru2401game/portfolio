@@ -1,6 +1,13 @@
 {
-    "articleCount": 289,
+    "articleCount": 290,
     "articles": [
+        {
+            "title": "敗者復活戦を勝ち抜いて、ハルコレ2026のファイナリストに選ばれました はる日記#287",
+            "date": "2026.12.15",
+            "thumbnail": "https://assets.st-note.com/production/uploads/images/349916556/rectangle_large_type_2_9500f209c8ed2e29b24ac1ed3af53d83.png?fit=bounds&quality=85&width=1280",
+            "summary": "こんにちは！ゲームプログラマーを目指している専門学生のはるです！ ハルコレ2026の敗者復活戦を勝ち抜きファイナリストに選ばれました！最終的なコメント数は213。2位の方は195で、その差は18でした...",
+            "url": "https://note.com/ha_03ru_01/n/n20029a55fc77"
+        },
         {
             "title": "Waveごとに武器が変わるFPS『RUN UNBOUND GUN』｜6人チームで制作し、部内コンテストTRiGGで準優秀賞 はる日記#286",
             "date": "2026.12.08",
@@ -14,13 +21,6 @@
             "thumbnail": "https://assets.st-note.com/production/uploads/images/336757001/rectangle_large_type_2_1e3a8880725a63384824813326155063.png?fit=bounds&quality=85&width=1280",
             "summary": "こんにちは！ゲームプログラマーを目指している専門学生のはるです！ 私が高校生のころ、ふと思ったことがあります。 続きをみる...",
             "url": "https://note.com/ha_03ru_01/n/n21f9d072b208"
-        },
-        {
-            "title": "ゲームジャムで最後まで完成できるチームは、何が違うのか｜チーム制作で「統合」を7回担当して分かった5つのこと はる日記#285",
-            "date": "2026.11.26",
-            "thumbnail": "https://assets.st-note.com/production/uploads/images/346517127/rectangle_large_type_2_50e9d375f92f3a20d88dc832b3599429.png?fit=bounds&quality=85&width=1280",
-            "summary": "IGCCゲームジャムでグランプリを受賞した『Falien』。6か国7人のチームで、約1週間で完成 こんにちは！ゲームプログラマーを目指している専門学生のはるです！ ゲームジャムで最後までゲームを完成さ...",
-            "url": "https://note.com/ha_03ru_01/n/nfe37ee09c246"
         }
     ]
 }
