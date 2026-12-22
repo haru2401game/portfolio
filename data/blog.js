@@ -1,6 +1,13 @@
 window.BLOG_DATA = {
-    "articleCount": 290,
+    "articleCount": 291,
     "articles": [
+        {
+            "title": "妖怪ウォッチ世代が、メダルを \"入れられる側\" のゲームをAIと作ってみた はる日記#288",
+            "date": "2026.12.22",
+            "thumbnail": "https://assets.st-note.com/production/uploads/images/353677936/rectangle_large_type_2_1b9f30ea5deb8a28e2009791de3c4c3e.png?fit=bounds&quality=85&width=1280",
+            "summary": "こんにちは！ゲームプログラマーを目指している専門学生のはるです！ 「腕時計に、メダルを入れる。」 と聞くと、私と同世代なら思い出すものがあります。 そうです。妖怪ウォッチです。 続きをみる...",
+            "url": "https://note.com/ha_03ru_01/n/nce36e73a1544"
+        },
         {
             "title": "敗者復活戦を勝ち抜いて、ハルコレ2026のファイナリストに選ばれました はる日記#287",
             "date": "2026.12.15",
@@ -14,13 +21,6 @@ window.BLOG_DATA = {
             "thumbnail": "https://assets.st-note.com/production/uploads/images/346442100/rectangle_large_type_2_4f20a77f8bd304729e85f8776a896a02.png?fit=bounds&quality=85&width=1280",
             "summary": "こんにちは！ゲームプログラマーを目指している専門学生のはるです！ 6人のチームで制作しているFPS『RUN UNBOUND GUN』が、所属する部活動のコンテスト「TRiGG」で準優秀賞と入学事務局賞...",
             "url": "https://note.com/ha_03ru_01/n/n7b3ca2edbfc5"
-        },
-        {
-            "title": "高校2年でIT国家資格3つに合格！16歳が実践した「合格必勝法」とは？",
-            "date": "2026.11.27",
-            "thumbnail": "https://assets.st-note.com/production/uploads/images/336757001/rectangle_large_type_2_1e3a8880725a63384824813326155063.png?fit=bounds&quality=85&width=1280",
-            "summary": "こんにちは！ゲームプログラマーを目指している専門学生のはるです！ 私が高校生のころ、ふと思ったことがあります。 続きをみる...",
-            "url": "https://note.com/ha_03ru_01/n/n21f9d072b208"
         }
     ]
 };
