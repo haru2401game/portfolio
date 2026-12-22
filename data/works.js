@@ -52,6 +52,7 @@ window.WORKS = [
         member: 1,
         role: "企画（実装は生成AI Claude）",
         description: "メダルを入れようと迫る腕から逃げるゲーム",
+        link: "https://note.com/ha_03ru_01/n/nce36e73a1544",
         play: "https://unityroom.com/games/medalirenna",
         point: "企画と判断を担当し、コードは生成AI（Claude）が書く分担で制作。試作を遊んで感度を約1.8倍に上げ、敵は1種類1体まで・当たり判定は見た目より小さめ・形でも見分けられる敵など、遊びながら仕様を決めた。",
         en: {
