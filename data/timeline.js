@@ -219,6 +219,45 @@ window.TIMELINE = [
         },
     },
     {
+        date: "2026.12",
+        title: "ハルコレ2026 ファイナリストに選出",
+        text: [
+            "敗者復活戦を勝ち抜き",
+            "ファイナリスト6組の1組に選出",
+            "2027年2月の最終選考会に出場予定",
+        ],
+        note: {
+            url: "https://note.com/ha_03ru_01/n/n20029a55fc77",
+            title: "敗者復活戦を勝ち抜いて、ハルコレ2026のファイナリストに選ばれました はる日記#287",
+            image: "https://assets.st-note.com/production/uploads/images/349916556/rectangle_large_type_2_9500f209c8ed2e29b24ac1ed3af53d83.png?fit=bounds&quality=85&width=640",
+            size: [1280, 670],
+        },
+        en: {
+            title: "Harucolle 2026 finalist",
+            text: [
+                "Won through the wildcard round",
+                "Selected as one of 6 finalists",
+                "Will compete in the final round in February 2027",
+            ],
+        },
+    },
+    {
+        quest: "award",
+        date: "2026.12",
+        title: "PLiCYゲームコンテスト2026 受賞",
+        text: [
+            "「ししとう」が",
+            "KSG・バカゲー賞を受賞",
+        ],
+        en: {
+            title: "PLiCY Game Contest 2026 award",
+            text: [
+                "SHISHITO won",
+                "the KSG Silly Game Award",
+            ],
+        },
+    },
+    {
         quest: "now",
         date: "2026.10",
         title: "3Dゲーム制作",
