@@ -213,7 +213,7 @@ private static bool IsValidTarget(IDamageable target)
         challenge: 4,
         image: "images/index/otherworks/3DGame4.webp",
         alt: "3Dゲーム4本目「NIGHT WARD」のタイトル画面",
-        genre: "3Dホラー風散策ゲーム",
+        genre: "3Dホラー風探索ゲーム",
         tech: "Unity C# GitHub",
         period: "2026/10",
         member: 1,

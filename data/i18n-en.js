@@ -163,7 +163,7 @@ window.I18N_EN = {
         "3Dゲーム2本目のタイトル画面": "Title screen of 3D game #2",
         "3Dゲーム1本目のタイトル画面": "Title screen of 3D game #1",
         "3Dアクションパズルゲーム": "3D action puzzle game",
-        "3Dホラー風散策ゲーム": "3D horror-style exploration game",
+        "3Dホラー風探索ゲーム": "3D horror-style exploration game",
         "3Dアクションシューティング": "3D action shooter",
         "3Dアクション": "3D action",
         "1人": "Solo",
