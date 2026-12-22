@@ -42,6 +42,28 @@
 
 window.WORKS = [
     {
+        title: "メダルを入れるな！",
+        image: "images/index/otherworks/MedalIrenna.webp",
+        size: [1280, 670],
+        alt: "メダルを持った5本の腕が、腕時計に向かって迫るイラスト",
+        genre: "3Dスコアアタック",
+        tech: "Unity C# GitHub",
+        period: "2026/12",
+        member: 1,
+        role: "企画（実装は生成AI Claude）",
+        description: "メダルを入れようと迫る腕から逃げるゲーム",
+        play: "https://unityroom.com/games/medalirenna",
+        point: "企画と判断を担当し、コードは生成AI（Claude）が書く分担で制作。試作を遊んで感度を約1.8倍に上げ、敵は1種類1体まで・当たり判定は見た目より小さめ・形でも見分けられる敵など、遊びながら仕様を決めた。",
+        en: {
+            title: "Don't Insert the Medal!",
+            alt: "Illustration of five arms holding medals closing in on a wristwatch",
+            genre: "3D score attack",
+            role: "Planning (implemented by generative AI, Claude)",
+            description: "Escape the arms closing in to insert a medal",
+            point: "I handled planning and decisions while generative AI (Claude) wrote the code. After playtesting the prototype I raised the sensitivity about 1.8x, and decided the rules while playing: at most one of each enemy type, hitboxes smaller than they look, and enemies you can tell apart by shape alone.",
+        },
+    },
+    {
         title: "RUN UNBOUND GUN",
         image: "images/index/otherworks/RunUnboundGun.webp",
         size: [1280, 716],
