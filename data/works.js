@@ -42,10 +42,11 @@
 
 window.WORKS = [
     {
-        title: "メダルを入れるな！",
-        image: "images/index/otherworks/MedalIrenna.webp",
-        size: [1280, 670],
-        alt: "メダルを持った5本の腕が、腕時計に向かって迫るイラスト",
+        title: "セットNO！",
+        id: "dont-insert-the-medal",   // 旧タイトル「メダルを入れるな！」のときの住所を残す
+        image: "images/index/otherworks/SetNo.webp",
+        size: [1280, 720],
+        alt: "セットNO！のタイトルロゴ",
         genre: "3Dスコアアタック",
         tech: "Unity C# GitHub",
         period: "2026/12",
@@ -54,12 +55,12 @@ window.WORKS = [
         description: "メダルを入れようと迫る腕から逃げるゲーム",
         link: "https://note.com/ha_03ru_01/n/nce36e73a1544",
         play: "https://unityroom.com/games/medalirenna",
-        preview: "videos/previews/dont-insert-the-medal.mp4",
-        video: "videos/works/dont-insert-the-medal.mp4",
+        preview: "videos/previews/set-no.mp4",
+        video: "videos/works/set-no.mp4",
         point: "企画と判断を担当し、コードは生成AI（Claude）が書く分担で制作。試作を遊んで感度を約1.8倍に上げ、敵は1種類1体まで・当たり判定は見た目より小さめ・形でも見分けられる敵など、遊びながら仕様を決めた。",
         en: {
-            title: "Don't Insert the Medal!",
-            alt: "Illustration of five arms holding medals closing in on a wristwatch",
+            title: "Set NO!",
+            alt: "Set NO! title logo",
             genre: "3D score attack",
             role: "Planning (implemented by generative AI, Claude)",
             description: "Escape the arms closing in to insert a medal",
