@@ -108,7 +108,7 @@
             ctx.imageSmoothingEnabled = false;
         }
         text(ctx, "HARUTA NAGAYA", 120, 66, { size: 22, weight: 900, spacing: 2 });
-        text(ctx, "GAME PROGRAMMER PORTFOLIO", 120, 90, { size: 13, weight: 800, color: C.sub, spacing: 3 });
+        text(ctx, "GAME CREATOR PORTFOLIO", 120, 90, { size: 13, weight: 800, color: C.sub, spacing: 3 });
 
         // 見出し：GAME CLEAR!
         text(ctx, "GAME CLEAR!", 52, 196, { size: 96, weight: 900, color: C.ink, spacing: -2 });

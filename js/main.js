@@ -1655,7 +1655,7 @@ document.querySelectorAll(".mail-copy").forEach((button) => {
     profile.append(
         make("span", "status-tag", "STATUS"),
         make("p", "status-name", "HARUTA NAGAYA"),
-        make("p", "status-class", "CLASS：ゲームプログラマー志望")
+        make("p", "status-class", "CLASS：学生ゲームクリエイター")
     );
     const params = make("dl", "status-params");
     [

@@ -381,7 +381,7 @@ const pageOf = (work, index) => {
         work.point || "",
         `${work.genre}・${work.team}・${work.period}。担当：${work.role}。`,
         work.award ? `${work.award}。` : "",
-        "ゲームプログラマー志望・長屋晴太の作品。",
+        "学生ゲームクリエイター・長屋晴太の作品。",
     ].join(" ").replace(/\s+/g, " ").trim();
     const prev = works[(index - 1 + works.length) % works.length];
     const next = works[(index + 1) % works.length];
@@ -466,7 +466,7 @@ ${jsonLd(data)}
 <header class="wp-header">
     <a class="wp-brand" href="../../">
         <img src="../../images/favicon.webp" width="128" height="128" alt="">
-        <span>HARUTA NAGAYA<small>GAME PROGRAMMER PORTFOLIO</small></span>
+        <span>HARUTA NAGAYA<small>GAME CREATOR PORTFOLIO</small></span>
     </a>
     <a class="wp-back" href="../../">ポートフォリオのトップへ</a>
 </header>
@@ -518,7 +518,7 @@ ${relatedOf(work).map((other) => `            <li><a href="../${escape(other.id)
     <section class="wp-author" aria-labelledby="author-title">
         <div>
             <h2 id="author-title">作った人：長屋晴太（はる）</h2>
-            <p>ゲームプログラマー志望（2028年卒）。Unity・C#・C++ でゲームを作っています。IGCCゲームジャム グランプリ「Falien」、東京ゲームショウ2026出展「ししとう」など、${works.length}作品をゲームのように遊べるポートフォリオにまとめています。</p>
+            <p>学生ゲームクリエイター（2028年卒）。Unity・C#・C++ でゲームを作っています。IGCCゲームジャム グランプリ「Falien」、東京ゲームショウ2026出展「ししとう」など、${works.length}作品をゲームのように遊べるポートフォリオにまとめています。</p>
         </div>
         <a class="wp-button is-portfolio" href="../../">ポートフォリオを見る ▶</a>
     </section>
